@@ -19,12 +19,12 @@
     teacher: {
       type: "团队项目 / Web 系统",
       title: "教师智能助手",
-      desc: "4 人协作，我负责前端框架、课堂互动与 AI 助手接入。"
+      desc: "4 人协作，我担任前端组长，负责课堂互动、学情看板与 AI 助手接入。"
     },
     hospital: {
       type: "团队项目 / Web 系统",
       title: "医院排队叫号",
-      desc: "4 人协作，我负责账号、信息管理、统计、队列与签到。"
+      desc: "团队协作，我负责账号、信息管理、统计、队列与签到。"
     }
   };
 
@@ -44,7 +44,7 @@
     if (themeMeta) themeMeta.setAttribute("content", isDark ? "#151713" : "#f3f0e8");
     if (persist) {
       try {
-        localStorage.setItem("leslie-theme", isDark ? "dark" : "light");
+        localStorage.setItem("chenjunhao-theme", isDark ? "dark" : "light");
       } catch (error) {}
     }
   }
