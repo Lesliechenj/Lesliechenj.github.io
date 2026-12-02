@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 / Leslie</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('leslie-theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (error) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-head">
+    <a class="brand" href="/" aria-label="Leslie 作品集首页">
+      <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">
+        <rect x="1" y="1" width="34" height="34" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        <path d="M13 9v18h12" fill="none" stroke="currentColor" stroke-width="2.4"/>
+        <rect x="25.5" y="25.5" width="4" height="4" fill="var(--accent)"/>
+      </svg>
+      <span class="brand-text"><strong>Leslie</strong><span>沉进海 / 作品集</span></span>
+    </a>
+    <a class="head-contact" href="/">回到首页</a>
+  </header>
+  <main>
+    <section class="notfound">
+      <p class="notfound-code">ERROR / 404</p>
+      <h1>这页不在索引里。</h1>
+      <p>可能是链接写错了，也可能是我把页面挪了位置。回到首页，四个项目还在。</p>
+      <a class="button button-solid" href="/">回到首页</a>
+    </section>
+  </main>
+  <footer class="site-foot">
+    <span>© 2026 Leslie / 沉进海</span>
+    <span>手写 HTML · CSS · JavaScript</span>
+  </footer>
+</body>
+</html>
