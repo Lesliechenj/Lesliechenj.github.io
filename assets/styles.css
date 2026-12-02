@@ -1716,6 +1716,11 @@ dialog.case::backdrop {
   color: var(--paper);
 }
 
+.case-close:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
 .case-scroll {
   overflow-y: auto;
   padding: clamp(24px, 4.2vw, 54px);
@@ -2162,13 +2167,14 @@ dialog.case::backdrop {
 }
 
 .notfound h1 {
-  max-width: 12ch;
+  max-width: none;
   margin-top: 18px;
   font-family: var(--serif);
-  font-size: clamp(3rem, 8vw, 7rem);
+  font-size: clamp(2.8rem, 7vw, 6rem);
   font-weight: 600;
-  line-height: 1.08;
+  line-height: 1.1;
   letter-spacing: -0.04em;
+  text-wrap: balance;
 }
 
 .notfound p {
@@ -2182,6 +2188,20 @@ dialog.case::backdrop {
 }
 
 @media (max-width: 1120px) {
+  .work-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .work-preview {
+    display: none;
+  }
+
+  .work-row {
+    grid-template-columns: 46px minmax(0, 1fr) 170px 34px;
+  }
+}
+
+@media (max-width: 980px) {
   .hero-grid {
     grid-template-columns: 1fr;
     gap: 48px;
@@ -2214,18 +2234,6 @@ dialog.case::backdrop {
 
   .spec-card[data-pos="3"] {
     transform: translate3d(7px, -36px, 0) rotate(3.2deg);
-  }
-
-  .work-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .work-preview {
-    display: none;
-  }
-
-  .work-row {
-    grid-template-columns: 46px minmax(0, 1fr) 170px 34px;
   }
 }
 

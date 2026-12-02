@@ -48,6 +48,8 @@ python -m http.server 4173
 
 ### Render
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Lesliechenj/Lesliechenj.github.io)
+
 仓库里的 `render.yaml` 已配置为静态站点：
 
 1. 在 Render 新建 Static Site，连接 GitHub 仓库。
