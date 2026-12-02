@@ -754,6 +754,16 @@ section {
   color: var(--ink-3);
 }
 
+.spec-card:not([data-pos="0"])::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: var(--card);
+  opacity: 0.82;
+  pointer-events: none;
+}
+
 .spec-card:not([data-pos="0"]) {
   pointer-events: none;
 }
