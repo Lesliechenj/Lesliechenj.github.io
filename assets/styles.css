@@ -752,6 +752,27 @@ section {
   color: var(--ink-3);
 }
 
+/* 样本卡里的设备外框更紧凑 */
+.spec-card .device-bar {
+  padding: 5px 8px;
+  gap: 4px;
+}
+
+.spec-card .device-bar i {
+  width: 4px;
+  height: 4px;
+}
+
+.spec-card .device-bar em {
+  font-size: 7px;
+}
+
+.spec-card .device-phone {
+  width: 48%;
+  border-width: 4px;
+  border-radius: 16px;
+}
+
 .spec-card:not([data-pos="0"])::after {
   content: "";
   position: absolute;
@@ -873,27 +894,157 @@ section {
 /* Covers */
 .cover {
   position: relative;
+  display: block;
   width: 100%;
   height: 100%;
   overflow: hidden;
   background: var(--paper-2);
 }
 
-.cover img {
+.cover > img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.cover-coindairy {
+/* 设备外框：让桌面横图与手机竖图在同一套框里对齐 */
+.device {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.device-desktop {
+  justify-content: flex-start;
+}
+
+.device-bar {
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
-  justify-content: center;
-  padding: 8% 0;
+  gap: 5px;
+  padding: 7px 10px;
+  background: var(--paper-2);
+  border-bottom: 1px solid var(--line);
+}
+
+.device-bar i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--line-strong);
+}
+
+.device-bar em {
+  flex: 1;
+  min-width: 0;
+  margin-left: 3px;
+  overflow: hidden;
+  font-family: var(--mono);
+  font-size: 8px;
+  font-style: normal;
+  letter-spacing: 0.05em;
+  color: var(--ink-3);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.device-screen {
+  position: relative;
+  display: block;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  background: #0b0d10;
+}
+
+/* 桌面窗口：整页按宽度铺满，底部渐隐到页面底色，像页面还在往下延续 */
+.device-main {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* 渐隐放在容器上，图片怎么缩放都保持同一条过渡 */
+.device-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 52%, var(--fade, var(--card)) 100%);
+}
+
+/* 样本卡面积小，放大取景让界面里的字还能看清 */
+.spec-card .device-main {
+  width: 152%;
+  max-width: none;
+}
+
+.cover-aigc {
+  --fade: #f1f0ea;
+}
+
+.cover-aigc .device-screen {
+  background: #f1f0ea;
+}
+
+.cover-ssa {
+  --fade: #0a0c10;
+}
+
+.cover-ssa .device-screen {
+  background: #0a0c10;
+}
+
+.device-phone {
+  inset: auto;
+  top: 50%;
+  left: 50%;
+  width: 52%;
+  transform: translate(-50%, -50%);
+  border: 5px solid #1b1c18;
+  border-radius: 20px;
+  background: #1b1c18;
+  box-shadow: 0 16px 34px rgba(27, 28, 24, 0.28);
+}
+
+.device-phone .device-screen {
+  flex: 0 0 auto;
+}
+
+.device-phone .device-screen img {
+  width: 100%;
+  height: auto;
+}
+
+.device-phone::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  z-index: 2;
+  width: 34%;
+  height: 7px;
+  transform: translateX(-50%);
+  background: #1b1c18;
+  border-radius: 0 0 7px 7px;
+}
+
+.device-phone .device-screen {
+  border-radius: 15px;
+}
+
+
+
+.cover-coindairy {
   background: #e9e7df;
 }
 
-.cover-coindairy img {
+/* 没有设备外框时（如案例大图）才用「裸图居中」的旧样式 */
+.cover-coindairy > img {
   width: auto;
   height: 92%;
   max-width: 64%;
@@ -919,7 +1070,7 @@ section {
 }
 
 .cover-aigc img {
-  object-position: 0% center;
+  object-position: top center;
   transition: transform 0.9s var(--ease);
 }
 
@@ -1081,6 +1232,10 @@ section {
   border-right: 1px solid var(--accent);
   border-bottom: 1px solid var(--accent);
   pointer-events: none;
+}
+
+.work-preview .device-phone {
+  width: 46%;
 }
 
 .preview-slide {
@@ -1540,6 +1695,255 @@ section {
   font-size: 13px;
   line-height: 1.7;
   color: var(--ink-3);
+}
+
+
+/* Try (案例里的可玩演示) */
+.try {
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+}
+
+.try-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.try-tag {
+  padding: 2px 7px;
+  border: 1px solid var(--accent);
+  color: var(--accent-strong);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+
+.try-note {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.try-foot {
+  margin: 12px 0 0;
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: var(--ink-3);
+}
+
+/* 阅读器 */
+.reader {
+  --rd-bg: #f6f3ea;
+  --rd-ink: #2c2a24;
+  --rd-dim: #8b867a;
+  --rd-line: rgba(44, 42, 36, 0.14);
+  --rd-hit: rgba(223, 63, 39, 0.16);
+  border: 1px solid var(--line-strong);
+  background: var(--rd-bg);
+  color: var(--rd-ink);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.reader:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.reader[data-skin="night"] {
+  --rd-bg: #171a1f;
+  --rd-ink: #d8d4c8;
+  --rd-dim: #8b8f96;
+  --rd-line: rgba(216, 212, 200, 0.16);
+  --rd-hit: rgba(223, 63, 39, 0.3);
+}
+
+.reader[data-skin="green"] {
+  --rd-bg: #e8efe2;
+  --rd-ink: #26332a;
+  --rd-dim: #6f7f70;
+  --rd-line: rgba(38, 51, 42, 0.16);
+  --rd-hit: rgba(47, 107, 79, 0.22);
+}
+
+.reader-page {
+  position: relative;
+  height: 300px;
+  padding: 24px 28px;
+  overflow: hidden;
+}
+
+.reader-text {
+  max-width: none;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 15px;
+  line-height: 1.95;
+  text-align: justify;
+  transition: transform 0.45s var(--ease);
+}
+
+/* .case-content p 的宽度与行高会盖掉上面这条，这里用更高权重压回来 */
+.case-content .reader-text {
+  max-width: none;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.95;
+  color: var(--rd-ink);
+  column-fill: auto;
+}
+
+.case-content .rd-p {
+  max-width: none;
+  margin: 0;
+  text-indent: 2em;
+  font-size: 15px;
+  line-height: 1.95;
+  color: inherit;
+}
+
+.rd-s {
+  border-radius: 2px;
+}
+
+.rd-s.is-on {
+  background: var(--rd-hit);
+  box-shadow: 0 0 0 2px var(--rd-hit);
+}
+
+.reader-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  border-top: 1px solid var(--rd-line);
+}
+
+.reader-pager {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.reader-btn {
+  height: 28px;
+  min-width: 28px;
+  padding: 0 9px;
+  border: 1px solid var(--rd-line);
+  background: transparent;
+  color: var(--rd-ink);
+  font: inherit;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+
+.reader-btn:hover:not([disabled]) {
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+
+.reader-btn[disabled] {
+  opacity: 0.32;
+  cursor: default;
+}
+
+.reader-num {
+  min-width: 48px;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--rd-dim);
+}
+
+.reader-play {
+  margin-left: auto;
+}
+
+.reader-play[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+
+.reader-skins {
+  display: flex;
+  gap: 6px;
+}
+
+.reader-skin {
+  height: 28px;
+  padding: 0 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--rd-dim);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.reader-skin:hover {
+  color: var(--rd-ink);
+}
+
+.reader-skin.is-on {
+  border-color: var(--rd-line);
+  color: var(--rd-ink);
+}
+
+/* 轨道 */
+.orbit {
+  border: 1px solid var(--line-strong);
+  background: #0a0c10;
+}
+
+.orbit canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 760 / 360;
+}
+
+.orbit-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: #0d1014;
+}
+
+.orbit-bar .reader-btn {
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #cfd6de;
+}
+
+.orbit-bar .reader-btn:hover:not([disabled]) {
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.orbit-bar .reader-btn[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.orbit-bar input[type="range"] {
+  flex: 1;
+  min-width: 80px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.orbit-readout {
+  min-width: 132px;
+  text-align: right;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: #98a2ad;
+  white-space: nowrap;
 }
 
 /* Contact */
@@ -2484,6 +2888,28 @@ dialog.case::backdrop {
 
   .wall-grid {
     grid-template-columns: 1fr;
+  }
+
+  .reader-page {
+    height: 228px;
+    padding: 18px 20px;
+  }
+
+  .orbit canvas {
+    aspect-ratio: 4 / 3;
+  }
+
+  .reader-text {
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  .reader-play {
+    margin-left: 0;
+  }
+
+  .orbit-readout {
+    min-width: auto;
   }
 
   .contact-line {
