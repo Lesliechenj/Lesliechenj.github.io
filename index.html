@@ -597,50 +597,34 @@
                 <li>书架与设置：四格封面的文件夹视图、拖拽整理、批量管理；设置页从长表单改成侧栏分类 + 详情页。</li>
               </ul>
             </section>
-            <section class="try">
-              <div class="try-head">
-                <span class="try-tag">试一试</span>
-                <span class="try-note">这段是真代码，不是截图：翻页、跟读高亮、换皮肤都能点</span>
+            <section class="skin-shots">
+              <div class="skin-shots-head">
+                <h3>五款播放器皮肤</h3>
+                <p>都是从实际运行的播放页截下来的。同一套 DOM，切换不同皮肤会改变底图、光效、歌词和控件的视觉，但播放状态不会丢。</p>
               </div>
-              <div class="reader" id="reader" data-skin="paper" tabindex="0" aria-label="阅读器演示，可用左右方向键翻页">
-                <div class="reader-page">
-                  <p class="reader-text" id="reader-text">凌晨一点十七分，最后一班地铁从城北出发。车厢里只剩下三个人：一个抱着琴盒的女孩，一个刚下夜班的男人，还有我。
-
-窗外的灯一盏一盏往后退，像有人在黑暗里翻书。我把耳机戴上，声音从左边进来，先是很轻的风，然后是一个人的呼吸。
-
-他说：你听见了吗。这句话我听过四百多遍，还是在第七个音节那里停了一下，像走楼梯时以为还有一级。
-
-女孩在对面睡着了，琴盒歪在腿上。男人盯着手机，屏幕的光把他的脸照得很白，白到能看见下巴上没刮干净的胡茬。
-
-广播报出一个陌生的站名，没有人下车。车门开合了两次，风灌进来，把窗帘推开又放下。
-
-我忽然想起很多年前的一节客车厢，也是一样的摇晃。那时候没有耳机，只有对面的人在小声唱歌，唱到一半忘了词，就笑着挥手说算了。
-
-声音继续往前走。风停了，呼吸也停了。剩下的是很长的安静，长到我以为播放器坏了，抬手去看屏幕。
-
-然后他说：到站了。
-
-我摘下耳机，列车正好进站。站台上没有人，只有一盏灯还亮着，照着湿的地面，像我刚才听过的那段风。</p>
-                </div>
-                <div class="reader-bar">
-                  <div class="reader-pager">
-                    <button type="button" class="reader-btn" id="reader-prev" aria-label="上一页">‹</button>
-                    <span class="reader-num" id="reader-num">1 / 1</span>
-                    <button type="button" class="reader-btn" id="reader-next" aria-label="下一页">›</button>
-                  </div>
-                  <button type="button" class="reader-btn reader-play" id="reader-play" aria-pressed="false">播放跟读</button>
-                  <div class="reader-skins" role="group" aria-label="切换皮肤">
-                    <button type="button" class="reader-skin is-on" data-skin="paper">纸上</button>
-                    <button type="button" class="reader-skin" data-skin="night">夜间</button>
-                    <button type="button" class="reader-skin" data-skin="green">护眼</button>
-                  </div>
-                </div>
+              <div class="skin-grid">
+                <figure class="skin-shot">
+                  <img src="assets/img/aigc-flow.webp" alt="流光皮肤：封面模糊后作为深紫底图，播放页与底部迷你播放条" width="1400" height="821" loading="lazy">
+                  <figcaption><b>流光</b><span>封面压暗、色相缓慢旋转，三个光斑错峰漂移</span></figcaption>
+                </figure>
+                <figure class="skin-shot">
+                  <img src="assets/img/aigc-starfield.webp" alt="星野皮肤：深蓝夜空、星点和顶部五款皮肤切换按钮" width="1400" height="821" loading="lazy">
+                  <figcaption><b>星野</b><span>固定种子撒星，闪烁与漂移两条动画错峰</span></figcaption>
+                </figure>
+                <figure class="skin-shot">
+                  <img src="assets/img/aigc-pure.webp" alt="纯粹皮肤：去掉光斑和字符雨后的深灰渐变播放页" width="1400" height="821" loading="lazy">
+                  <figcaption><b>纯粹</b><span>删掉所有叠加层，只留基础底图和歌词</span></figcaption>
+                </figure>
+                <figure class="skin-shot">
+                  <img src="assets/img/aigc-matrix.webp" alt="矩阵皮肤：深色字符雨背景、蓝色发光歌词和播放控件" width="1400" height="821" loading="lazy">
+                  <figcaption><b>矩阵</b><span>按容器尺寸重算字符网格，暗幕压住背景保证读字</span></figcaption>
+                </figure>
+                <figure class="skin-shot">
+                  <img src="assets/img/aigc-kitty.webp" alt="HelloKitty 皮肤：粉色格纹背景、HelloKitty 贴纸和粉色播放控件" width="1400" height="821" loading="lazy">
+                  <figcaption><b>HelloKitty</b><span>正交渐变拼格纹，再盖一层柔光纱拉回文字对比度</span></figcaption>
+                </figure>
               </div>
-              <p class="try-foot">翻页用的是 CSS 多列排版，跟读高亮和翻页共用同一个位置。真实项目里也是这个思路，只是那边还多了章节、书签和倍速。</p>
-              <a class="try-more" href="design.html">
-                看完整的前端设计：五款播放器皮肤、十套主题、迷你条折叠
-                <span aria-hidden="true">→</span>
-              </a>
+              <p class="skin-shots-note">截图来自项目实际运行界面。播放器支持跨页常驻、折叠胶囊、0.5 到 2 倍速和逐句歌词高亮。</p>
             </section>
 
             <section>

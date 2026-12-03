@@ -27,7 +27,7 @@ mimetypes.add_type("font/woff2", ".woff2")
 
 BASE_DIR = Path(__file__).resolve().parent
 ASSETS_DIR = (BASE_DIR / "assets").resolve()
-PUBLIC_FILES = {"index.html", "design.html", "404.html", "robots.txt", "sitemap.xml"}
+PUBLIC_FILES = {"index.html", "404.html", "robots.txt", "sitemap.xml"}
 
 # 留言库放在 instance/ 下：Render 的免费实例磁盘是临时的，重启会丢；
 # PythonAnywhere 的磁盘是持久的，推荐部署在那里。
