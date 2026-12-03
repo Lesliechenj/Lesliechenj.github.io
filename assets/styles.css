@@ -27,7 +27,6 @@
   --accent-strong: #a92b17;
   --accent-soft: #f2d8ce;
   --green: #2f6b4f;
-  --blue: #1f3a8a;
   --shadow: 0 28px 70px rgba(27, 28, 24, 0.16);
   --shadow-soft: 0 12px 32px rgba(27, 28, 24, 0.1);
   --max: 1440px;
@@ -52,7 +51,6 @@
   --accent-strong: #ff9a84;
   --accent-soft: #3b241c;
   --green: #7db99a;
-  --blue: #9db0ff;
   --shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
   --shadow-soft: 0 14px 36px rgba(0, 0, 0, 0.32);
   color-scheme: dark;
@@ -1304,12 +1302,8 @@ section {
   height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  filter: grayscale(1) contrast(1.04);
-  transition: filter 0.45s ease;
-}
-
-.portrait:hover img {
-  filter: none;
+  /* 照片保持彩色，只轻微提一点饱和，避免贴在米色纸面上显灰 */
+  filter: saturate(1.05);
 }
 
 .portrait figcaption {
@@ -1378,6 +1372,13 @@ section {
   border-color: var(--accent-strong);
 }
 
+/* 资料项为单数时，最后一项占满整行，右下角不会空一块 */
+@media (min-width: 881px) {
+  .facts div:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
 /* Contact */
 .contact {
   padding: clamp(88px, 12vw, 160px) var(--gutter) clamp(70px, 9vw, 110px);
@@ -1427,19 +1428,6 @@ section {
 }
 
 .contact-mail:hover {
-  color: var(--accent-strong);
-  border-color: var(--accent-strong);
-}
-
-.contact-phone {
-  font-family: var(--mono);
-  font-size: 12px;
-  color: var(--ink-2);
-  text-decoration: none;
-  border-bottom: 1px solid var(--line-strong);
-}
-
-.contact-phone:hover {
   color: var(--accent-strong);
   border-color: var(--accent-strong);
 }

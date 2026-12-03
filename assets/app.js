@@ -28,6 +28,14 @@
     }
   };
 
+  /* 访问统计：只有 index.html 里填了 Umami 站点 ID 才会生效，否则什么都不做 */
+  function track(name, data) {
+    if (!window.umami || typeof window.umami.track !== "function") return;
+    try {
+      window.umami.track(name, data);
+    } catch (error) {}
+  }
+
   /* Theme */
   var themeButton = document.querySelector(".theme-toggle");
   var themeLabel = themeButton ? themeButton.querySelector(".theme-label") : null;
@@ -353,6 +361,9 @@
     if (scroller) scroller.scrollTop = 0;
 
     setHash(project, Boolean(opts.replaceHash));
+
+    dialog._openedAt = Date.now();
+    track("case-open", { project: project });
   }
 
   function closeCase(dialog, options) {
@@ -376,6 +387,13 @@
     });
 
     dialog.addEventListener("close", function () {
+      if (dialog._openedAt) {
+        track("case-close", {
+          project: dialog.id.replace("case-", ""),
+          seconds: Math.round((Date.now() - dialog._openedAt) / 1000)
+        });
+        dialog._openedAt = null;
+      }
       var shouldSkipHash = dialog.dataset.skipHash === "1";
       var shouldRestore = dialog.dataset.restoreFocus !== "0";
       if (!shouldSkipHash) clearHash();

@@ -29,13 +29,37 @@
       document.documentElement.classList.add('js');
       try {
         var saved = localStorage.getItem('chenjunhao-theme');
-        if (saved === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+        if (saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          // 同步地址栏颜色，避免夜间模式下首屏先闪一下亮色
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', '#151713');
+        }
       } catch (error) {}
     })();
   </script>
   <noscript>
     <style>.reveal { opacity: 1 !important; transform: none !important; }</style>
   </noscript>
+  <!--
+    访问统计（可选，默认关闭）。
+    用法：到 https://umami.is 注册并添加站点 lesliechenj.github.io，
+    把拿到的 Website ID 填到下面的 content 里，统计即刻生效。
+    留空则一个请求都不会发出，不影响加载速度。
+  -->
+  <meta name="umami-website-id" content="">
+  <script>
+    (function () {
+      var meta = document.querySelector('meta[name="umami-website-id"]');
+      var id = meta ? meta.getAttribute('content').trim() : '';
+      if (!id) return;
+      var script = document.createElement('script');
+      script.defer = true;
+      script.src = 'https://cloud.umami.is/script.js';
+      script.setAttribute('data-website-id', id);
+      document.head.appendChild(script);
+    })();
+  </script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -44,7 +68,6 @@
       "alternateName": "Junhao Chen",
       "url": "https://lesliechenj.github.io/",
       "email": "mailto:3141159929@qq.com",
-      "telephone": "+86-181-4748-6830",
       "jobTitle": "前端与全栈开发者",
       "alumniOf": {
         "@type": "CollegeOrUniversity",
@@ -121,7 +144,6 @@
     <a href="#contact">联系 <span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span></a>
     <div class="mobile-nav-foot">
       <a href="mailto:3141159929@qq.com">3141159929@qq.com</a>
-      <a href="tel:+8618147486830">181 4748 6830</a>
       <div>
         <a href="https://github.com/Lesliechenj" target="_blank" rel="noreferrer">GitHub</a>
         <a href="https://gitee.com/sink-into-the-sea" target="_blank" rel="noreferrer">Gitee</a>
@@ -473,7 +495,6 @@
             <div><dt>常写</dt><dd>TypeScript、Vue、React、Kotlin、Python、Java</dd></div>
             <div><dt>在意</dt><dd>空状态、错误态、键盘操作、可撤销</dd></div>
             <div><dt>邮箱</dt><dd><a href="mailto:3141159929@qq.com">3141159929@qq.com</a></dd></div>
-            <div><dt>电话</dt><dd><a href="tel:+8618147486830">181 4748 6830</a></dd></div>
           </dl>
         </div>
       </div>
@@ -490,7 +511,6 @@
             <svg class="icon check-icon" aria-hidden="true"><use href="#i-check"></use></svg>
             <span>复制邮箱</span>
           </button>
-          <a class="contact-phone" href="tel:+8618147486830">181 4748 6830</a>
         </div>
         <p class="sr-only" id="copy-status" aria-live="polite"></p>
         <div class="contact-links reveal">

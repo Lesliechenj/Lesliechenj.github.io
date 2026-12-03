@@ -13,7 +13,7 @@
 - 案例详情：问题、我做了什么、两个取舍、结果数据、技术栈、仓库链接
 - 做法：三条工作原则，每条都对应真实项目里的具体决定
 - 能力矩阵：只列项目里真正用过的技术
-- 关于与联系：真实姓名、学校、电话、邮箱一键复制、GitHub、Gitee
+- 关于与联系：真实姓名、学校、邮箱一键复制、GitHub、Gitee
 
 ## 交互与实现
 
@@ -93,16 +93,47 @@ from flask_app import app as application
 - 作品切换、预览、弹窗、主题、复制邮箱：`assets/app.js`
 - 项目截图：`assets/img/`
 - 字体子集：`assets/fonts/`
+- 字体子集脚本：`tools/build-fonts.py`
 
-更新中文文案后，如果出现子集里没有的字，需要重新生成字体：
+改了中文文案之后，跑一条命令就能重新裁剪字体，不会再出现方框：
 
 ```bash
-python -m fontTools.subset "C:\Windows\Fonts\NotoSansSC-VF.ttf" \
-  --text-file=assets/fonts/glyphs.txt \
-  --flavor=woff2 \
-  --output-file=assets/fonts/noto-sans-sc.woff2 \
-  --no-hinting --desubroutinize
+pip install fonttools brotli   # 只需装一次
+python tools/build-fonts.py
 ```
+
+脚本会自己扫 `index.html`、`404.html`、`assets/app.js`、`assets/styles.css` 里出现的所有字，
+重写 `assets/fonts/glyphs.txt`，再重新生成两个 WOFF2，最后打印体积变化。
+只想看会新增哪些字、不动文件，就加 `--check`：
+
+```bash
+python tools/build-fonts.py --check
+```
+
+字体源文件默认读 `C:\Windows\Fonts\NotoSansSC-VF.ttf` 和 `NotoSerifSC-VF.ttf`；
+换电脑时用环境变量 `NOTO_SANS_SC` / `NOTO_SERIF_SC` 指向新路径即可。
+
+## 访问统计（可选）
+
+统计默认关闭，页面在没配置时一个请求都不会发出。
+
+1. 到 [Umami](https://umami.is) 注册（有免费额度），添加站点 `lesliechenj.github.io`。
+2. 复制拿到的 Website ID，填进 `index.html` 里的这一行：
+
+```html
+<meta name="umami-website-id" content="这里填 Website ID">
+```
+
+3. 推上去就生效。
+
+除了访问量，页面还会上报两个自定义事件：`case-open`（打开某个项目案例）和
+`case-close`（带停留秒数）。在 Umami 后台能直接看出哪个项目被看得最久。
+
+## 一个部署前提
+
+`404.html` 里的样式和图标用的是绝对路径（`/assets/...`），因为 404 可能在任意层级被触发，
+相对路径会指错地方。这也意味着站点必须部署在域名根目录（当前 `lesliechenj.github.io/` 就是）。
+如果以后改成子路径部署（比如 `lesliechenj.github.io/portfolio/`），这几处路径要一起改。
 
 ## 项目数据来源
 
