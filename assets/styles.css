@@ -1566,6 +1566,10 @@ section {
   gap: 7px;
 }
 
+.wall-field[hidden] {
+  display: none;
+}
+
 .wall-field label {
   display: flex;
   gap: 8px;
