@@ -346,9 +346,13 @@
         var body = text + "\n\n---\n来自作品集留言板\n称呼：" + name;
         var url = "https://github.com/" + githubRepo + "/issues/new?title=" +
           encodeURIComponent(title) + "&body=" + encodeURIComponent(body);
-        var opened = window.open(url, "_blank", "noopener,noreferrer");
-        if (!opened) window.location.href = url;
-        say("已打开 GitHub 新建留言页。点 Create 后刷新页面就能看到。", "ok");
+        var opened = window.open(url, "_blank");
+        if (opened) {
+          try { opened.opener = null; } catch (error) {}
+          say("已打开 GitHub 新建留言页。点 Create 后刷新页面就能看到。", "ok");
+        } else {
+          say("浏览器拦住了新窗口，请允许弹窗后再试，或者直接发邮件。", "error");
+        }
         return;
       }
 
