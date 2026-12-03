@@ -781,22 +781,27 @@
             <section>
               <h3>结果</h3>
               <div class="metrics">
-                <div><b>16,894 → 561</b><span>颗目标筛到候选</span><small>高度带 + 同面降采样</small></div>
-                <div><b>21.8 s</b><span>单次筛查 / 120 s 预算</span><small>运行记录 #182</small></div>
-                <div><b>0</b><span>条 5 km 内事件</span><small>7 天窗口，实测记录</small></div>
+                <div><b>16,924 → 794</b><span>颗目标筛到候选</span><small>四层漏斗：编目 / 高度带 / 轨道面 / 粗糙上界</small></div>
+                <div><b>60.4 s</b><span>单次筛查 / 120 s 预算</span><small>浏览器里实际跑的一次</small></div>
+                <div><b>19</b><span>次接近事件，0 高危</span><small>ISS 主目标，7 天时间窗</small></div>
               </div>
             </section>
           </div>
         </div>
 
         <figure class="case-gallery">
-          <img src="assets/img/ssa-workbench.webp" alt="轨道比对工作台：深色三维地球上有密集的轨道弧线，标注了最近点与两个目标" width="1600" height="1000" loading="lazy">
-          <figcaption>轨道比对：两万多个时刻里最接近的一刻，落在这条连线上，下面同时给出距离、相对速度和分级。</figcaption>
+          <img src="assets/img/ssa-workbench.webp" alt="以国际空间站为主目标的一次真实筛查：三维地球上画出它的轨道弧线与最近点 438 米，右侧面板显示 0 高危、0 警告、19 低风险，以及从 16924 到 794 的逐层筛选漏斗" width="2000" height="1250" loading="lazy">
+          <figcaption>这不是示意图：在浏览器里选 ISS、点「开始筛查」跑出来的一次真实结果。左侧地球上是它的轨道弧线与最近点（438 m），右侧同时给出结论、逐层漏斗和每个数字的口径。</figcaption>
         </figure>
 
         <figure class="case-gallery">
           <img src="assets/img/ssa-sandbox.webp" alt="开普勒沙盘：左侧三维地球与轨道，右侧是高度与倾角两个滑杆，实时显示周期与每天绕地圈数" width="1600" height="1000" loading="lazy">
           <figcaption>导览里的沙盘：拖两个滑杆就能看出高度与倾角怎么改变一条轨道，公式结果直接标在图上。</figcaption>
+        </figure>
+
+        <figure class="case-gallery">
+          <img src="assets/img/ssa-catalog.webp" alt="全卫星信息页：16,924 颗在轨目标的编目，中间是按高度与倾角铺开的分布散点，左侧列出星链 11160 颗等分类数量，底部是卫星名称与 NORAD 编号表格" width="2000" height="1250" loading="lazy">
+          <figcaption>编目页：16 924 颗目标按高度与倾角铺开，光星链一个星座就占 11 160 颗。同面目标扎堆到什么程度，图上一眼就能看出来——这也是后面非做降采样不可的原因。</figcaption>
         </figure>
 
         <div class="case-next">
