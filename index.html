@@ -468,7 +468,7 @@
       <div class="wall-inner">
         <div class="section-head reveal">
           <h2 id="wall-title">留言板。</h2>
-          <p>看到错别字、觉得哪块交互别扭，或者只是想打个招呼，都可以写在这里。留言会公开显示，联系方式只有我能看到。</p>
+          <p>看到错别字、觉得哪块交互别扭，或者只是想打个招呼，都可以写在这里。公开留言会显示在右边；想私下说，直接发邮件。</p>
         </div>
 
         <div class="wall-grid">
@@ -492,6 +492,7 @@
             <div class="wall-actions">
               <button class="button button-solid" type="submit" id="wall-submit">发表留言</button>
               <span class="wall-count"><b id="wall-count">0</b><span> / 400</span></span>
+              <a class="wall-mail" href="mailto:3141159929@qq.com">只想私下说？发邮件</a>
             </div>
             <p class="wall-status" id="wall-status" role="status" aria-live="polite"></p>
             <p class="wall-note" id="wall-note">提交后几秒内就会出现在右边，不用刷新。想删掉或改一句，发邮件给我就行。</p>
@@ -877,9 +878,11 @@
 
 
   <script>
-    /* 留言板后端：整站跑在 Flask 上时留空（走同源 /api/messages）；
-       只把静态页放在 GitHub Pages 时，填 Flask 服务的绝对地址，例如
-       window.WALL_CONFIG = { api: "https://yourname.pythonanywhere.com/api/messages" }; */
+    /* 留言板：GitHub Pages 留空会自动用仓库 Issues；
+       整站跑 Flask 时也留空，走同源 /api/messages；
+       只有静态页、另开 Flask 后端时，填后端绝对地址，例如：
+       window.WALL_CONFIG = { api: "https://yourname.pythonanywhere.com/api/messages" };
+       GitHub Issues 默认仓库是 Lesliechenj/Lesliechenj.github.io，可加 github: "owner/repo" 覆盖。 */
     window.WALL_CONFIG = { api: "" };
   </script>
   <script src="assets/wall.js" defer></script>

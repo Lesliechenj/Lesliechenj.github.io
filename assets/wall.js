@@ -2,7 +2,7 @@
  *
  * 数据从哪来：
  *   1. 整站跑在 Flask 上（PythonAnywhere / 本机）→ 同源 /api/messages，什么都不用配；
- *   2. 只有静态页在 GitHub Pages 上 → 在 index.html 里填 window.WALL_CONFIG.api；
+ *   2. 只有静态页在 GitHub Pages 上 → 用 GitHub Issues 做公开留言板，零后端；
  *   3. 两者都没有 → 退回「写邮件」，不会出现点了没反应。
  */
 (function () {
@@ -17,6 +17,14 @@
   // configured 是有意填的；剩下的同源地址只是猜的，猜错就当没有后端
   var explicit = Boolean(configured);
   var endpoint = configured || (isStaticHost ? "" : "/api/messages");
+  // GitHub Pages 没有可写入的后端，用仓库 Issues 做公开留言板；配了 api 时优先 Flask。
+  // cfg.github 可填 "owner/repo" 强制启用，便于本地测试。
+  var githubRepo = typeof cfg.github === "string" && cfg.github.indexOf("/") !== -1
+    ? cfg.github
+    : "Lesliechenj/Lesliechenj.github.io";
+  var githubMode = !explicit && (Boolean(cfg.github) || isStaticHost);
+  var githubApi = "https://api.github.com/repos/" + githubRepo +
+    "/issues?state=open&per_page=30&sort=created&direction=desc";
 
   var form = document.getElementById("wall-form");
   var list = document.getElementById("wall-list");
@@ -34,7 +42,16 @@
   var LIMIT = 400;
   var items = [];
   var newestId = null;
-  var state = "loading"; // loading | live | offline
+  var state = "loading"; // loading | live | offline | github | github-error
+
+  if (githubMode) {
+    if (contactInput) {
+      var contactField = contactInput.closest(".wall-field");
+      if (contactField) contactField.hidden = true;
+    }
+    if (submit) submit.textContent = "去 GitHub 留言";
+    if (note) note.textContent = "留言会公开显示在 GitHub Issues，需要 GitHub 账号；不想登录的话，直接发邮件给我。";
+  }
 
   /* ---------- 小工具 ---------- */
 
@@ -175,7 +192,9 @@
         offlineNote();
         return;
       }
-      emptyNote("还没有人留言，第一条可以是你。");
+      emptyNote(state === "github"
+        ? "还没有公开留言。第一条会是你的 GitHub Issue。"
+        : "还没有人留言，第一条可以是你。");
       return;
     }
     list.textContent = "";
@@ -194,7 +213,48 @@
     });
   }
 
+  function issueMessage(body) {
+    return String(body || "").split("\n\n---\n")[0].trim().slice(0, LIMIT);
+  }
+
+  function loadGithub() {
+    fetch(githubApi, { headers: { Accept: "application/vnd.github+json" }, cache: "no-store" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        if (!Array.isArray(data)) throw new Error("bad payload");
+        state = "github";
+        items = data
+          .filter(function (issue) {
+            return issue && !issue.pull_request && /^\[留言\]/.test(issue.title || "");
+          })
+          .map(function (issue) {
+            return {
+              id: issue.number,
+              name: String(issue.title || "").replace(/^\[留言\]\s*/, "").slice(0, 24) || "匿名",
+              message: issueMessage(issue.body),
+              created_at: issue.created_at
+            };
+          })
+          .filter(function (item) { return item.message; });
+        render();
+        say("");
+      })
+      .catch(function () {
+        state = "github-error";
+        items = [];
+        errorNote("GitHub 留言暂时读不到，可能是网络或接口限流。可以先发邮件。");
+      });
+  }
+
   function load() {
+    if (githubMode) {
+      loadGithub();
+      return;
+    }
+
     if (!endpoint) {
       state = "offline";
       items = [];
@@ -254,7 +314,7 @@
   }
 
   function mailFallback(name, contact, body) {
-    var text = body + "\n\n—— " + name + (contact ? "（" + contact + "）" : "");
+    var text = body + "\n\n来自作品集留言： " + name + (contact ? "（" + contact + "）" : "");
     window.location.href = "mailto:" + email +
       "?subject=" + encodeURIComponent("作品集留言：" + name) +
       "&body=" + encodeURIComponent(text);
@@ -280,6 +340,17 @@
         return;
       }
       if (honeypot && honeypot.value) return; // 机器人填写，静默丢弃
+
+      if (githubMode) {
+        var title = "[留言] " + name;
+        var body = text + "\n\n---\n来自作品集留言板\n称呼：" + name;
+        var url = "https://github.com/" + githubRepo + "/issues/new?title=" +
+          encodeURIComponent(title) + "&body=" + encodeURIComponent(body);
+        var opened = window.open(url, "_blank", "noopener,noreferrer");
+        if (!opened) window.location.href = url;
+        say("已打开 GitHub 新建留言页。点 Create 后刷新页面就能看到。", "ok");
+        return;
+      }
 
       if (!endpoint) {
         mailFallback(name, contact, text);

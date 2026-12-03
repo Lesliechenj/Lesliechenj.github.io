@@ -1621,6 +1621,20 @@ section {
   color: var(--ink-3);
 }
 
+.wall-mail {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--ink-3);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.wall-mail:hover {
+  color: var(--accent-strong);
+  border-color: var(--accent-strong);
+}
+
 .wall-status {
   min-height: 20px;
   margin: 0;

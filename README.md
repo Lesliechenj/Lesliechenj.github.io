@@ -28,8 +28,9 @@
 - 两个案例内嵌可操作的演示：有声书是 CSS 多列翻页 + 逐句跟读高亮 + 三套皮肤；卫星是 canvas 二维轨道接近，拖时间轴即可看到擦过过程
 - AIGC 另有独立的 [design.html](design.html) 前端设计页：五款播放器皮肤、十套主题、迷你条折叠，全部是真实样式而非静态截图
 - 演示在对话框关闭后自动停止动画，不占用后台资源
+- GitHub Pages 上留言板直接读仓库 Issues，零后端也能公开留言；访客发布时打开 GitHub 新建 Issue，点 Create 后刷新可见
+- 想匿名留言时，配一个 Flask 后端即可切回 SQLite 模式；本地开发也默认走这个模式
 - 留言板有骨架屏、相对时间（刚刚 / 12 分钟前）、提交后置顶并高亮、失败可重试；`⌘/Ctrl + Enter` 直接发送
-- 没有后端时不会「点了没反应」：自动退回邮件，把内容填好再打开客户端
 - 中文字体按实际用字子集化，两个 WOFF2 共约 400KB
 - 截图转为 WebP，首屏图片带尺寸，避免布局抖动
 - 案例截图来自项目实际运行：两个项目都在本机真实启动后截取
@@ -55,7 +56,15 @@ python flask_app.py        # http://127.0.0.1:5000
 
 ## 留言板
 
-留言走一个很小的 Flask 后端，数据存在 `instance/messages.db`（SQLite），表结构在 `flask_app.py` 里自动创建。
+线上 GitHub Pages 是纯静态托管，没有可写的服务器，所以默认用仓库 **GitHub Issues** 做公开留言板：
+
+- 页面通过 GitHub API 读取标题以 `[留言]` 开头的 open issue。
+- 访客填写后打开 GitHub 新建 issue 页面，点 Create 后刷新即可看到。需要 GitHub 账号。
+- 联系方式输入框在这个模式下自动隐藏，公开 issue 里不会带联系方式；想私下说可点“发邮件”。
+- 想下架某条留言，在 GitHub 里关闭对应 issue 即可。
+- 想改成匿名留言，再部署下面的 Flask 后端，把 `WALL_CONFIG.api` 填上即可切回 SQLite 模式。
+
+Flask 模式的数据存在 `instance/messages.db`（SQLite），表结构在 `flask_app.py` 里自动创建。
 
 | 接口 | 说明 |
 |---|---|
@@ -65,7 +74,7 @@ python flask_app.py        # http://127.0.0.1:5000
 | `GET /admin?token=…` | 管理页：全部留言、联系方式、IP、下架、导出 |
 | `GET /admin/export.csv?token=…` | 导出 CSV，带 BOM，Excel 打开不乱码 |
 
-防滥用：同一 IP 20 秒只能发一条，蜜罐字段拦机器人，内容去标签、限 400 字、链接超过 2 个拒收，联系方式只入库不公开。跨域只允许 `lesliechenj.github.io` 和本机调试地址。
+Flask 模式的防滥用：同一 IP 20 秒只能发一条，蜜罐字段拦机器人，内容去标签、限 400 字、链接超过 2 个拒收，联系方式只入库不公开。跨域只允许 `lesliechenj.github.io` 和本机调试地址。
 
 ### 管理口令
 
@@ -95,13 +104,14 @@ python flask_app.py
 ```
 
 - 整站跑在 Flask 上（本机、PythonAnywhere）：留空，自动走同源 `/api/messages`。
-- 只有静态页在 GitHub Pages 上：填后端的绝对地址。
+- GitHub Pages 静态托管：留空，自动切到仓库 Issues 模式。
+- 只有静态页、但另开了 Flask 后端：填后端的绝对地址。
 
 ```js
 window.WALL_CONFIG = { api: "https://你的用户名.pythonanywhere.com/api/messages" };
 ```
 
-两种情况都不用改 `assets/wall.js`。留空又不在 Flask 上时，点提交会打开邮件客户端，把写好的内容带进去，不会出现点了没反应。
+三种情况都不用改 `assets/wall.js`。GitHub Issues 模式需要仓库公开且开启 Issues；默认仓库是 `Lesliechenj/Lesliechenj.github.io`，换仓库时可在 `WALL_CONFIG` 里加 `github: "owner/repo"`。
 
 ## 免费部署
 
