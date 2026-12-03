@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>陈俊豪 / 前端与全栈开发者</title>
-  <meta name="description" content="陈俊豪的作品集：南昌航空大学软件工程 2027 届。DiskLens、碎银集 CoinDiary、教师智能助手与医院排队叫号系统。前端开发、全栈开发与数据可视化。">
+  <meta name="description" content="陈俊豪的作品集：南昌航空大学软件工程 2027 届。AIGC 有声书系统（前端负责人）、空间态势感知与碰撞预警系统、碎银集 CoinDiary。前端开发、三维可视化与交互设计。">
   <meta name="author" content="陈俊豪">
   <meta name="theme-color" content="#f3f0e8">
   <meta property="og:type" content="website">
   <meta property="og:title" content="陈俊豪 / 前端与全栈开发者">
-  <meta property="og:description" content="南昌航空大学软件工程 2027 届。把复杂的事，做成顺手的东西。四个项目，两条独立产品线，两组多人协作。">
+  <meta property="og:description" content="南昌航空大学软件工程 2027 届。把复杂的事，做成顺手的东西。三个项目：一套有声书系统、一个卫星碰撞预警平台、一本每日记账。">
   <meta property="og:url" content="https://lesliechenj.github.io/">
   <meta property="og:image" content="https://lesliechenj.github.io/assets/img/og-cover.png">
   <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
   <meta property="og:image:alt" content="陈俊豪作品集封面：把复杂的事，做成顺手的东西。">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="陈俊豪 / 前端与全栈开发者">
-  <meta name="twitter:description" content="南昌航空大学软件工程 2027 届。把复杂的事，做成顺手的东西。四个项目，两条独立产品线，两组多人协作。">
+  <meta name="twitter:description" content="南昌航空大学软件工程 2027 届。把复杂的事，做成顺手的东西。三个项目：一套有声书系统、一个卫星碰撞预警平台、一本每日记账。">
   <link rel="canonical" href="https://lesliechenj.github.io/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -117,6 +117,7 @@
       <a href="#approach">做法</a>
       <a href="#stack">能力</a>
       <a href="#about">关于</a>
+      <a href="#wall">留言</a>
     </nav>
 
     <div class="head-tools">
@@ -137,10 +138,11 @@
   </header>
 
   <nav class="mobile-nav" id="mobile-nav" aria-label="移动端导航" hidden>
-    <a href="#work">作品 <span>04</span></a>
+    <a href="#work">作品 <span>03</span></a>
     <a href="#approach">做法 <span>03</span></a>
-    <a href="#stack">能力 <span>08</span></a>
+    <a href="#stack">能力 <span>11</span></a>
     <a href="#about">关于 <span>01</span></a>
+    <a href="#wall">留言 <span><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg></span></a>
     <a href="#contact">联系 <span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span></a>
     <div class="mobile-nav-foot">
       <a href="mailto:3141159929@qq.com">3141159929@qq.com</a>
@@ -157,7 +159,7 @@
         <span class="availability"><i aria-hidden="true"></i> 2027 届校招</span>
         <span>前端 / 全栈</span>
         <span>中国 · UTC+8</span>
-        <span>作品 04</span>
+        <span>作品 03</span>
       </div>
 
       <div class="hero-grid">
@@ -167,7 +169,7 @@
             <span class="line"><span>把复杂的事，</span></span>
             <span class="line"><span>做成顺手的东西<span class="accent-dot">。</span></span></span>
           </h1>
-          <p class="hero-lede">我是陈俊豪，南昌航空大学软件工程 2027 届本科生。做过桌面工具、Android 应用，也参与过多人协作的 Web 系统。求职方向是前端开发 / 全栈开发，习惯从真实场景出发，把流程拆小，再把界面做清楚。</p>
+          <p class="hero-lede">我是陈俊豪，南昌航空大学软件工程 2027 届本科生。做过一套小说转有声书的桌面系统，也在一个卫星碰撞预警平台上把三维场景和筛查过程画出来；还写过一个每天只算今天这笔账的 Android 应用。求职方向是前端 / 全栈，习惯从真实场景出发，把流程拆小，再把界面做清楚。</p>
           <div class="hero-actions">
             <a class="button button-solid" href="#work">
               看作品
@@ -183,59 +185,46 @@
         <div class="specimen" role="group" aria-label="作品样本切换">
           <div class="specimen-head">
             <span>作品样本</span>
-            <span class="specimen-count"><b id="spec-current">01</b> / 04</span>
+            <span class="specimen-count"><b id="spec-current">01</b> / 03</span>
           </div>
 
           <div class="spec-stack" id="spec-stack">
-            <button class="spec-card is-active" type="button" data-project="disklens" data-index="0" data-pos="0" aria-label="查看作品 DiskLens" aria-haspopup="dialog" aria-controls="case-disklens">
+            <button class="spec-card is-active" type="button" data-project="aigc" data-index="0" data-pos="0" aria-label="查看作品 AIGC 有声书系统" aria-haspopup="dialog" aria-controls="case-aigc">
               <span class="spec-visual" aria-hidden="true">
-                <span class="cover cover-disklens">
-                  <img src="assets/img/disklens-treemap.webp" alt="" width="1280" height="820">
+                <span class="cover cover-aigc">
+                  <img src="assets/img/aigc-home.webp" alt="" width="1440" height="900">
                 </span>
               </span>
               <span class="spec-info">
                 <span class="spec-num">01</span>
-                <span class="spec-name">DiskLens</span>
-                <span class="spec-kind">桌面工具 / 2026</span>
+                <span class="spec-name">有声书系统</span>
+                <span class="spec-kind">团队 / 前端负责人</span>
               </span>
             </button>
 
-            <button class="spec-card" type="button" data-project="coindairy" data-index="1" data-pos="1" aria-label="查看作品 碎银集 CoinDiary" aria-haspopup="dialog" aria-controls="case-coindairy" tabindex="-1" aria-hidden="true">
+            <button class="spec-card" type="button" data-project="ssa" data-index="1" data-pos="1" aria-label="查看作品 空间态势感知与碰撞预警系统" aria-haspopup="dialog" aria-controls="case-ssa" tabindex="-1" aria-hidden="true">
+              <span class="spec-visual" aria-hidden="true">
+                <span class="cover cover-ssa">
+                  <img src="assets/img/ssa-home.webp" alt="" width="1600" height="1000">
+                </span>
+              </span>
+              <span class="spec-info">
+                <span class="spec-num">02</span>
+                <span class="spec-name">空间态势感知</span>
+                <span class="spec-kind">团队 / 三维可视化</span>
+              </span>
+            </button>
+
+            <button class="spec-card" type="button" data-project="coindairy" data-index="2" data-pos="2" aria-label="查看作品 碎银集 CoinDiary" aria-haspopup="dialog" aria-controls="case-coindairy" tabindex="-1" aria-hidden="true">
               <span class="spec-visual" aria-hidden="true">
                 <span class="cover cover-coindairy">
                   <img src="assets/img/coindairy-phone.webp" alt="" width="357" height="838">
                 </span>
               </span>
               <span class="spec-info">
-                <span class="spec-num">02</span>
-                <span class="spec-name">碎银集</span>
-                <span class="spec-kind">Android / 2026</span>
-              </span>
-            </button>
-
-            <button class="spec-card" type="button" data-project="teacher" data-index="2" data-pos="2" aria-label="查看作品 教师智能助手" aria-haspopup="dialog" aria-controls="case-teacher" tabindex="-1" aria-hidden="true">
-              <span class="spec-visual" aria-hidden="true">
-                <span class="cover cover-shot cover-shot-teacher">
-                  <img src="assets/img/teacher-score-chart.webp" alt="" width="1280" height="889">
-                </span>
-              </span>
-              <span class="spec-info">
                 <span class="spec-num">03</span>
-                <span class="spec-name">教师智能助手</span>
-                <span class="spec-kind">团队 / 2025</span>
-              </span>
-            </button>
-
-            <button class="spec-card" type="button" data-project="hospital" data-index="3" data-pos="3" aria-label="查看作品 医院排队叫号系统" aria-haspopup="dialog" aria-controls="case-hospital" tabindex="-1" aria-hidden="true">
-              <span class="spec-visual" aria-hidden="true">
-                <span class="cover cover-shot cover-shot-hospital">
-                  <img src="assets/img/hospital-dashboard.webp" alt="" width="1280" height="889">
-                </span>
-              </span>
-              <span class="spec-info">
-                <span class="spec-num">04</span>
-                <span class="spec-name">医院排队叫号</span>
-                <span class="spec-kind">团队 / 2025</span>
+                <span class="spec-name">碎银集</span>
+                <span class="spec-kind">Android / 独立</span>
               </span>
             </button>
           </div>
@@ -250,21 +239,20 @@
               </button>
             </div>
             <div class="spec-segments" role="group" aria-label="直接切换作品">
-              <button class="spec-seg is-active" type="button" data-index="0" aria-label="第 1 个作品 DiskLens" aria-current="true"></button>
-              <button class="spec-seg" type="button" data-index="1" aria-label="第 2 个作品 碎银集"></button>
-              <button class="spec-seg" type="button" data-index="2" aria-label="第 3 个作品 教师智能助手"></button>
-              <button class="spec-seg" type="button" data-index="3" aria-label="第 4 个作品 医院排队叫号系统"></button>
+              <button class="spec-seg is-active" type="button" data-index="0" aria-label="第 1 个作品 有声书系统" aria-current="true"></button>
+              <button class="spec-seg" type="button" data-index="1" aria-label="第 2 个作品 空间态势感知"></button>
+              <button class="spec-seg" type="button" data-index="2" aria-label="第 3 个作品 碎银集"></button>
             </div>
           </div>
-          <p class="sr-only" id="spec-status" aria-live="polite">当前作品 1 / 4：DiskLens</p>
+          <p class="sr-only" id="spec-status" aria-live="polite">当前作品 1 / 3：AIGC 有声书系统</p>
         </div>
       </div>
 
       <div class="hero-foot">
         <div class="hero-stats">
-          <span><b>04</b> 主要作品</span>
-          <span><b>02</b> 独立产品</span>
-          <span><b>02</b> 团队系统</span>
+          <span><b>03</b> 主要作品</span>
+          <span><b>01</b> 独立作品</span>
+          <span><b>02</b> 团队项目</span>
         </div>
         <div class="hero-now">
           <span id="local-clock">中国标准时间</span>
@@ -276,73 +264,60 @@
 
     <section class="work-section" id="work" aria-labelledby="work-title">
       <div class="section-head reveal">
-        <h2 id="work-title">最近做的<br>四件事。</h2>
-        <p>两个独立产品，两个多人系统。从需求、界面到部署，尽量走完整条路。点开任意一项，可以看到问题、取舍和我实际负责的部分。</p>
+        <h2 id="work-title">最近做的<br>三件事。</h2>
+        <p>两个多人系统，一个独立应用。从需求、界面到交付，尽量走完整条路。点开任意一项，可以看到问题、取舍和我实际负责的部分。</p>
       </div>
 
       <div class="work-grid">
         <div class="work-list">
-          <button class="work-row is-active reveal" type="button" data-project="disklens" aria-haspopup="dialog" aria-controls="case-disklens">
+          <button class="work-row is-active reveal" type="button" data-project="aigc" aria-haspopup="dialog" aria-controls="case-aigc">
             <span class="work-num">01</span>
             <span class="work-main">
-              <span class="work-name">DiskLens</span>
-              <span class="work-desc">把磁盘占用变成一张能读懂的地图，也让删除可撤回。</span>
+              <span class="work-name">AIGC 有声书系统 <em>Team</em></span>
+              <span class="work-desc">把一本小说拆成章节、分给九个音色，再一句一句读给你听。</span>
             </span>
-            <span class="work-meta">桌面工具<br>2026 / 独立</span>
+            <span class="work-meta">团队项目 / 前端负责人<br>2026 · React + Electron</span>
+            <span class="work-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span>
+          </button>
+
+          <button class="work-row reveal" type="button" data-project="ssa" aria-haspopup="dialog" aria-controls="case-ssa">
+            <span class="work-num">02</span>
+            <span class="work-main">
+              <span class="work-name">空间态势感知 <em>Team</em></span>
+              <span class="work-desc">把一万六千颗在轨目标筛成几百个候选，再算清谁和谁差点撞上。</span>
+            </span>
+            <span class="work-meta">团队项目 / 三维可视化<br>2026 · Vue + Cesium</span>
             <span class="work-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span>
           </button>
 
           <button class="work-row reveal" type="button" data-project="coindairy" aria-haspopup="dialog" aria-controls="case-coindairy">
-            <span class="work-num">02</span>
+            <span class="work-num">03</span>
             <span class="work-main">
               <span class="work-name">碎银集 <em>CoinDiary</em></span>
               <span class="work-desc">每天只算今天这笔账，省下的钱自动滚进存钱罐。</span>
             </span>
-            <span class="work-meta">Android<br>2026 / 独立</span>
-            <span class="work-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span>
-          </button>
-
-          <button class="work-row reveal" type="button" data-project="teacher" aria-haspopup="dialog" aria-controls="case-teacher">
-            <span class="work-num">03</span>
-            <span class="work-main">
-              <span class="work-name">教师智能助手 <em>Team</em></span>
-              <span class="work-desc">把成绩、弹幕、问答和投票收进同一节课堂。</span>
-            </span>
-            <span class="work-meta">团队 4 人 / 前端组长<br>2025 / 互动与大屏</span>
-            <span class="work-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span>
-          </button>
-
-          <button class="work-row reveal" type="button" data-project="hospital" aria-haspopup="dialog" aria-controls="case-hospital">
-            <span class="work-num">04</span>
-            <span class="work-main">
-              <span class="work-name">医院排队叫号 <em>Team</em></span>
-              <span class="work-desc">从挂号到叫号，把等待变成可预期的状态。</span>
-            </span>
-            <span class="work-meta">团队协作<br>2025 / 我负责账号、队列与统计</span>
+            <span class="work-meta">Android / 独立<br>2026 · Kotlin + Compose</span>
             <span class="work-arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span>
           </button>
         </div>
 
         <aside class="work-preview reveal" id="work-preview" aria-label="当前作品预览">
           <div class="preview-frame">
-            <div class="preview-slide is-active" data-preview="disklens" aria-hidden="true">
-              <div class="cover cover-disklens"><img src="assets/img/disklens-treemap.webp" alt="" width="1280" height="820"></div>
+            <div class="preview-slide is-active" data-preview="aigc" aria-hidden="true">
+              <div class="cover cover-aigc"><img src="assets/img/aigc-home.webp" alt="" width="1440" height="900"></div>
+            </div>
+            <div class="preview-slide" data-preview="ssa" aria-hidden="true">
+              <div class="cover cover-ssa"><img src="assets/img/ssa-home.webp" alt="" width="1600" height="1000"></div>
             </div>
             <div class="preview-slide" data-preview="coindairy" aria-hidden="true">
               <div class="cover cover-coindairy"><img src="assets/img/coindairy-phone.webp" alt="" width="357" height="838"></div>
             </div>
-            <div class="preview-slide" data-preview="teacher" aria-hidden="true">
-              <div class="cover cover-shot cover-shot-teacher"><img src="assets/img/teacher-score-chart.webp" alt="" width="1280" height="889"></div>
-            </div>
-            <div class="preview-slide" data-preview="hospital" aria-hidden="true">
-              <div class="cover cover-shot cover-shot-hospital"><img src="assets/img/hospital-dashboard.webp" alt="" width="1280" height="889"></div>
-            </div>
-            <div class="preview-counter"><span id="preview-index">01</span> / 04</div>
+            <div class="preview-counter"><span id="preview-index">01</span> / 03</div>
           </div>
           <div class="preview-caption">
-            <span class="preview-type" id="preview-type">个人项目 / 桌面工具</span>
-            <strong id="preview-title">DiskLens</strong>
-            <span id="preview-desc">89 个 TypeScript 文件，只为一件事：让你敢按下删除。</span>
+            <span class="preview-type" id="preview-type">团队项目 / 前端负责人</span>
+            <strong id="preview-title">AIGC 有声书系统</strong>
+            <span id="preview-desc">111 次提交里我写了 38 次，全部在 Web 前端。</span>
           </div>
         </aside>
       </div>
@@ -358,8 +333,8 @@
         <li class="rule reveal">
           <h3>先找麻烦，<br>不先找技术。</h3>
           <div class="rule-body">
-            <p>用户说“C 盘红了”，真正的问题不是缺一个图表，而是“我不知道哪些能删、删了会不会出事”。所以 DiskLens 先做扫描和可逆删除，再谈可视化。</p>
-            <p class="proof"><span>例子</span> 系统目录默认排除，重复文件每组至少保留一份，删除先进回收站。</p>
+            <p>用户问的是“今天谁和谁靠得近”，不是“给我一个能转的地球”。所以在三维场景之前，先做分层预筛：把一万六千个目标压到几百个候选，剩下的才算得完。</p>
+            <p class="proof"><span>例子</span> 高度带重叠过滤掉 25%，同面降采样再排除 95%，最后进外推的只有 561 个。</p>
           </div>
         </li>
         <li class="rule reveal">
@@ -372,8 +347,8 @@
         <li class="rule reveal">
           <h3>界面要能<br>解释自己。</h3>
           <div class="rule-body">
-            <p>课堂投影上，状态比动效重要。教师助手里，弹幕、问答和投票共用同一套课堂上下文，先让两端看到同一个状态，再考虑过渡。</p>
-            <p class="proof"><span>例子</span> 修复弹幕两端不同步、个人成绩显示和路由守卫问题。</p>
+            <p>有声书的界面里，“现在听到哪”必须只有一个答案。阅读页的翻页、滚动、跟读高亮和播放条共用同一个段落锚点，切个字号也不会跳回原页码。</p>
+            <p class="proof"><span>例子</span> 翻页与滚动双向同步阅读位置；跨章续读时自动切章，不丢进度。</p>
           </div>
         </li>
       </ol>
@@ -386,77 +361,73 @@
       </div>
 
       <div class="table-wrap reveal">
-        <table class="stack-table">
-          <caption class="sr-only">能力与四个项目的对应关系</caption>
+                <table class="stack-table">
+          <caption class="sr-only">能力与三个项目的对应关系</caption>
           <thead>
             <tr>
               <th scope="col">能力 / 项目</th>
-              <th scope="col">DiskLens</th>
+              <th scope="col">有声书</th>
+              <th scope="col">态势感知</th>
               <th scope="col">碎银集</th>
-              <th scope="col">教师助手</th>
-              <th scope="col">医院系统</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <th scope="row">TypeScript / JavaScript</th>
               <td class="has"><span class="cell-dot" aria-hidden="true"></span><span class="sr-only">使用</span></td>
+              <td class="has"><span class="cell-dot" aria-hidden="true"></span><span class="sr-only">使用</span></td>
               <td><span class="sr-only">未使用</span></td>
+            </tr>
+            <tr>
+              <th scope="row">React / Vite</th>
               <td class="has"><span class="cell-dot" aria-hidden="true"></span><span class="sr-only">使用</span></td>
-              <td class="has"><span class="cell-dot" aria-hidden="true"></span><span class="sr-only">使用</span></td>
+              <td><span class="sr-only">未使用</span></td>
+              <td><span class="sr-only">未使用</span></td>
             </tr>
             <tr>
               <th scope="row">Vue 3 / Element Plus</th>
               <td><span class="sr-only">未使用</span></td>
+              <td class="has"><span class="cell-dot" aria-hidden="true"></span><span class="sr-only">使用</span></td>
               <td><span class="sr-only">未使用</span></td>
-              <td class="has"><span class="cell-dot" aria-hidden="true"></span><span class="sr-only">使用</span></td>
-              <td class="has"><span class="cell-dot" aria-hidden="true"></span><span class="sr-only">使用</span></td>
             </tr>
             <tr>
-              <th scope="row">React / Electron</th>
+              <th scope="row">CesiumJS / 三维场景</th>
+              <td><span class="sr-only">未使用</span></td>
               <td class="has"><span class="cell-dot" aria-hidden="true"></span><span class="sr-only">使用</span></td>
               <td><span class="sr-only">未使用</span></td>
+            </tr>
+            <tr>
+              <th scope="row">ECharts / 数据图表</th>
+              <td><span class="sr-only">未使用</span></td>
+              <td class="has"><span class="cell-dot" aria-hidden="true"></span><span class="sr-only">使用</span></td>
+              <td><span class="sr-only">未使用</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Canvas / 粒子与动效</th>
+              <td class="has"><span class="cell-dot" aria-hidden="true"></span><span class="sr-only">使用</span></td>
+              <td><span class="sr-only">未使用</span></td>
+              <td><span class="sr-only">未使用</span></td>
+            </tr>
+            <tr>
+              <th scope="row">CSS 主题系统 / 响应式</th>
+              <td class="has"><span class="cell-dot" aria-hidden="true"></span><span class="sr-only">使用</span></td>
+              <td class="has"><span class="cell-dot" aria-hidden="true"></span><span class="sr-only">使用</span></td>
+              <td><span class="sr-only">未使用</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Electron / 桌面端</th>
+              <td class="has"><span class="cell-dot" aria-hidden="true"></span><span class="sr-only">使用</span></td>
               <td><span class="sr-only">未使用</span></td>
               <td><span class="sr-only">未使用</span></td>
             </tr>
             <tr>
               <th scope="row">Kotlin / Jetpack Compose</th>
               <td><span class="sr-only">未使用</span></td>
-              <td class="has"><span class="cell-dot" aria-hidden="true"></span><span class="sr-only">使用</span></td>
-              <td><span class="sr-only">未使用</span></td>
-              <td><span class="sr-only">未使用</span></td>
-            </tr>
-            <tr>
-              <th scope="row">Python / Flask</th>
-              <td><span class="sr-only">未使用</span></td>
-              <td><span class="sr-only">未使用</span></td>
-              <td class="has"><span class="cell-dot" aria-hidden="true"></span><span class="sr-only">使用</span></td>
-              <td><span class="sr-only">未使用</span></td>
-            </tr>
-            <tr>
-              <th scope="row">Java / Servlet / JSP</th>
-              <td><span class="sr-only">未使用</span></td>
-              <td><span class="sr-only">未使用</span></td>
               <td><span class="sr-only">未使用</span></td>
               <td class="has"><span class="cell-dot" aria-hidden="true"></span><span class="sr-only">使用</span></td>
             </tr>
             <tr>
-              <th scope="row">MySQL</th>
-              <td><span class="sr-only">未使用</span></td>
-              <td><span class="sr-only">未使用</span></td>
-              <td class="has"><span class="cell-dot" aria-hidden="true"></span><span class="sr-only">使用</span></td>
-              <td class="has"><span class="cell-dot" aria-hidden="true"></span><span class="sr-only">使用</span></td>
-            </tr>
-            <tr>
-              <th scope="row">Room / SQLite</th>
-              <td><span class="sr-only">未使用</span></td>
-              <td class="has"><span class="cell-dot" aria-hidden="true"></span><span class="sr-only">使用</span></td>
-              <td><span class="sr-only">未使用</span></td>
-              <td><span class="sr-only">未使用</span></td>
-            </tr>
-            <tr>
-              <th scope="row">Socket.IO / 实时协作</th>
-              <td><span class="sr-only">未使用</span></td>
+              <th scope="row">Python / FastAPI（协作）</th>
               <td><span class="sr-only">未使用</span></td>
               <td class="has"><span class="cell-dot" aria-hidden="true"></span><span class="sr-only">使用</span></td>
               <td><span class="sr-only">未使用</span></td>
@@ -465,8 +436,7 @@
               <th scope="row">测试 / 构建 / 发布</th>
               <td class="has"><span class="cell-dot" aria-hidden="true"></span><span class="sr-only">使用</span></td>
               <td class="has"><span class="cell-dot" aria-hidden="true"></span><span class="sr-only">使用</span></td>
-              <td><span class="sr-only">未使用</span></td>
-              <td><span class="sr-only">未使用</span></td>
+              <td class="has"><span class="cell-dot" aria-hidden="true"></span><span class="sr-only">使用</span></td>
             </tr>
           </tbody>
         </table>
@@ -487,15 +457,56 @@
           <p class="about-big reveal">我的起点不是“我要做一个网站”，<br>而是“这东西怎么这么难用”。</p>
           <div class="about-copy reveal">
             <p>我是陈俊豪，南昌航空大学软件工程专业 2027 届本科生。后来发现，把难用的地方改顺，需要同时懂一点产品、一点前端、一点后端，于是都学了。现在更愿意做那种“用完不会特别注意到界面”的工具。</p>
-            <p>做过教师智能助手的前端组长，也在医院系统里负责排队大屏与签到模块。做项目时，我习惯先画流程和状态，再写界面；先想空数据、失败和撤销，再想动效。团队项目里，我会主动把接口、路由和边界条件收拢，尽量不让问题留到最后一晚。</p>
+            <p>做过有声书系统的前端负责人——整套 Web 界面、阅读器、播放器和主题皮肤都是我一个人写的；也在空间态势感知项目里负责三维场景与筛查界面。做项目时，我习惯先画流程和状态，再写界面；先想空数据、失败和撤销，再想动效。团队项目里，我会主动把接口、路由和边界条件收拢，尽量不让问题留到最后一晚。</p>
           </div>
           <dl class="facts reveal">
             <div><dt>现在</dt><dd>2027 届本科，求职前端 / 全栈</dd></div>
             <div><dt>学校</dt><dd>南昌航空大学 · 软件工程<br>2023.09 - 2027.06</dd></div>
-            <div><dt>常写</dt><dd>TypeScript、Vue、React、Kotlin、Python、Java</dd></div>
+            <div><dt>常写</dt><dd>TypeScript、React、Vue、Cesium、Kotlin、Python</dd></div>
             <div><dt>在意</dt><dd>空状态、错误态、键盘操作、可撤销</dd></div>
             <div><dt>邮箱</dt><dd><a href="mailto:3141159929@qq.com">3141159929@qq.com</a></dd></div>
           </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="wall" id="wall" aria-labelledby="wall-title">
+      <div class="wall-inner">
+        <div class="section-head reveal">
+          <h2 id="wall-title">留言板。</h2>
+          <p>看完有什么建议、发现哪句话写错了，或者只是想打个招呼，都可以留在这里。留言会公开显示，我这边也能收到通知。</p>
+        </div>
+
+        <div class="wall-grid">
+          <form class="wall-form reveal" id="wall-form" novalidate>
+            <div class="wall-field">
+              <label for="wall-name">怎么称呼</label>
+              <input id="wall-name" name="name" type="text" maxlength="24" required autocomplete="name" placeholder="昵称就行">
+            </div>
+            <div class="wall-field">
+              <label for="wall-contact">联系方式 <span>选填，不会公开</span></label>
+              <input id="wall-contact" name="contact" type="text" maxlength="60" placeholder="邮箱 / 微信，方便我回你">
+            </div>
+            <div class="wall-field">
+              <label for="wall-message">想说的话</label>
+              <textarea id="wall-message" name="message" rows="4" maxlength="400" required placeholder="随便说说，最多 400 字"></textarea>
+            </div>
+            <div class="wall-actions">
+              <button class="button button-solid" type="submit" id="wall-submit">发表留言</button>
+              <span class="wall-count"><b id="wall-count">0</b> / 400</span>
+            </div>
+            <p class="wall-status" id="wall-status" role="status" aria-live="polite"></p>
+          </form>
+
+          <div class="wall-board reveal">
+            <div class="wall-board-head">
+              <span>最近的留言</span>
+              <span id="wall-total">—</span>
+            </div>
+            <ol class="wall-list" id="wall-list">
+              <li class="wall-empty" id="wall-empty">还没人留言。第一条可以是你。</li>
+            </ol>
+          </div>
         </div>
       </div>
     </section>
@@ -534,39 +545,39 @@
     <span>最后更新 2026.12</span>
   </footer>
 
-  <!-- Case study: DiskLens -->
-  <dialog class="case" id="case-disklens" aria-labelledby="case-disklens-title">
+  <!-- Case study: AIGC 有声书 -->
+  <dialog class="case" id="case-aigc" aria-labelledby="case-aigc-title">
     <div class="case-shell">
       <div class="case-top">
-        <span class="case-code">P.01 / 个人项目</span>
+        <span class="case-code">P.01 / 团队项目</span>
         <button class="case-close" type="button" aria-label="关闭案例">
           <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
         </button>
       </div>
       <div class="case-scroll">
         <div class="case-intro">
-          <p class="case-kicker">桌面工具 / 2026</p>
-          <h2 id="case-disklens-title">DiskLens</h2>
-          <p class="case-deck">把磁盘占用变成一张能读懂的地图，也让“删除”这件事可撤回。</p>
+          <p class="case-kicker">桌面端 + Web / 2026</p>
+          <h2 id="case-aigc-title">AIGC 有声书系统</h2>
+          <p class="case-deck">把一本小说拆成章节、分给九个音色，再一句一句读给你听。整套 Web 前端由我负责。</p>
         </div>
 
         <figure class="case-figure">
-          <img src="assets/img/disklens-treemap.webp" alt="DiskLens 深色主题的面积图界面，矩形面积代表文件和文件夹占用空间的大小" width="1280" height="820">
-          <figcaption>深色主题下的面积图：矩形越大，占用的空间越多。点目录可以继续下钻。</figcaption>
+          <img src="assets/img/aigc-home.webp" alt="有声书系统首页：左侧是标题与开始体验按钮，右侧是由深灰粒子组成的耳机图案" width="1440" height="900">
+          <figcaption>首页右侧的耳机是十几万颗粒子采样出来的，鼠标移上去会散开再聚拢，纯 Canvas 手写，没有用粒子库。</figcaption>
         </figure>
 
         <div class="case-grid">
           <aside class="case-aside">
             <dl class="case-meta">
-              <div><dt>角色</dt><dd>独立完成<br>产品 / 交互 / 前端 / 桌面端</dd></div>
+              <div><dt>角色</dt><dd>团队 4 人<br>我负责 Web 前端（前端负责人）</dd></div>
               <div><dt>时间</dt><dd>2026</dd></div>
-              <div><dt>类型</dt><dd>Electron 桌面工具</dd></div>
-              <div><dt>仓库</dt><dd><a href="https://github.com/Lesliechenj/DiskLens" target="_blank" rel="noreferrer">GitHub <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a></dd></div>
+              <div><dt>类型</dt><dd>Electron 桌面端 + Web</dd></div>
+              <div><dt>仓库</dt><dd><a href="https://gitee.com/zfz2005/Aigc" target="_blank" rel="noreferrer">Gitee <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a></dd></div>
             </dl>
             <div class="case-stack">
               <span>技术栈</span>
               <ul class="chips">
-                <li>Electron</li><li>React</li><li>TypeScript</li><li>Vite</li><li>Zustand</li><li>ECharts</li>
+                <li>React</li><li>TypeScript</li><li>Vite</li><li>Electron</li><li>Canvas</li><li>CSS 变量</li>
               </ul>
             </div>
           </aside>
@@ -574,43 +585,48 @@
           <div class="case-content">
             <section>
               <h3>问题</h3>
-              <p>C 盘红了，资源管理器只能告诉你是谁占了空间，不能告诉你哪些能安全删。市面上不少清理工具要么太技术，要么一键全选，点下去之前心里没底。</p>
+              <p>小说转有声书的产品大多停在“选一个音色，整本念完”。可一本 13 章的书，章节要切、音色要分角色、试听要来回切、换台设备还想接着上次的位置听——这些事现在都得手工做。</p>
             </section>
             <section>
               <h3>我做了什么</h3>
               <ul class="case-list">
-                <li>用面积图、旭日图、目录树三种视角组织同一份扫描结果，分别回答“哪里大”“属于谁”“怎么进去”。</li>
-                <li>把流程串成“扫描、看懂、清理、报告”四步，支持扫描快照、清理建议和 HTML 报告。</li>
-                <li>删除默认进回收站，系统目录默认排除，风险分三级；批量操作合并为一次授权，避免逐个弹窗。</li>
-                <li>补上重复文件 SHA-256 校验、ZIP 内容预览和回收站恢复，让“删了还能找回来”成为默认。</li>
+                <li>8 套皮肤从设计稿落到代码：把颜色、圆角、阴影收进一层 CSS 变量，切换零刷新、刷新后还记得上次选的哪套。</li>
+                <li>类纸阅读器：CSS 多列分页与上下滚动两种模式，用「当前起始段落」做唯一锚点，翻页、滚动、跟读高亮和播放条共用同一个位置。</li>
+                <li>播放器：跨页面常驻的迷你条、可折叠成右下角小胶囊、5 套皮肤、卡拉 OK 逐句高亮、0.5–2 倍速。</li>
+                <li>书架与设置：四格封面的文件夹视图、拖拽整理、批量管理；设置页从长表单改成侧栏分类 + 详情页。</li>
               </ul>
             </section>
             <section>
               <h3>两个取舍</h3>
               <div class="decision">
-                <div><span>先做可逆</span><p>清理工具的第一道门槛不是速度，是信任。所以删除只进回收站，重复文件每组至少保留一份。</p></div>
-                <div><span>默认排除</span><p>不默认全选。系统目录和 AppData 先跳过，安全项才预选，宁可少清一点，也不制造新的麻烦。</p></div>
+                <div><span>用 CSS 分列，不用画布分页</span><p>文本能选中、能复制、能被读屏软件念出来。代价是高分屏下列宽取整误差会随页码累积，最后改成按小数实测、列宽与位移一次写入。</p></div>
+                <div><span>皮肤用变量，不复制样式表</span><p>每个组件都得吃变量，改造量比“复制一份 CSS 改颜色”大得多；换来的是切换零闪烁、一处改动全站生效。</p></div>
               </div>
             </section>
             <section>
               <h3>结果</h3>
               <div class="metrics">
-                <div><b>25,025</b><span>个文件 / 5.3 GB</span><small>快速清理扫描，约 5 秒</small></div>
-                <div><b>22</b><span>个已知缓存目录</span><small>浏览器、Temp、更新缓存等</small></div>
-                <div><b>2.3</b><span>当前版本</span><small>含清理向导与报告</small></div>
+                <div><b>38</b><span>次提交 / 全仓 111 次</span><small>全部落在 Web 前端</small></div>
+                <div><b>11</b><span>个视图页面</span><small>首页、书架、阅读器、播放器、设置…</small></div>
+                <div><b>10</b><span>套皮肤主题</span><small>CSS 变量驱动，切换零刷新</small></div>
               </div>
             </section>
           </div>
         </div>
 
         <figure class="case-gallery">
-          <img src="assets/img/disklens-report.webp" alt="DiskLens 清理报告界面，显示释放空间、清理前后磁盘可用空间和清理类别" width="1280" height="820" loading="lazy">
-          <figcaption>清理完成后自动生成报告，能回看释放了多少、清掉了哪些类别。</figcaption>
+          <img src="assets/img/aigc-reader.webp" alt="阅读页：顶部是章节工具条，中间是多列排版的正文，底部有上一页下一页与进度条" width="1440" height="900" loading="lazy">
+          <figcaption>阅读页：翻页、目录抽屉、排版设置、续听都在同一屏里，左上角还留着“上次听到第 4 章 0:42”。</figcaption>
+        </figure>
+
+        <figure class="case-gallery">
+          <img src="assets/img/aigc-settings.webp" alt="设置页外观与助手：皮肤主题以十个色卡排列，当前选中黑白素笺" width="1440" height="900" loading="lazy">
+          <figcaption>皮肤主题：十套配色都走同一套变量，选中即全站生效，刷新后还记得。</figcaption>
         </figure>
 
         <div class="case-next">
           <span>下一个</span>
-          <button type="button" data-next="coindairy">碎银集 CoinDiary <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+          <button type="button" data-next="ssa">空间态势感知 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
         </div>
       </div>
     </div>
@@ -620,7 +636,7 @@
   <dialog class="case" id="case-coindairy" aria-labelledby="case-coindairy-title">
     <div class="case-shell">
       <div class="case-top">
-        <span class="case-code">P.02 / 个人项目</span>
+        <span class="case-code">P.03 / 个人项目</span>
         <button class="case-close" type="button" aria-label="关闭案例">
           <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
         </button>
@@ -698,50 +714,45 @@
 
         <div class="case-next">
           <span>下一个</span>
-          <button type="button" data-next="teacher">教师智能助手 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+          <button type="button" data-next="aigc">AIGC 有声书系统 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
         </div>
       </div>
     </div>
   </dialog>
 
-  <!-- Case study: Teacher assistant -->
-  <dialog class="case" id="case-teacher" aria-labelledby="case-teacher-title">
+  <!-- Case study: 空间态势感知 -->
+  <dialog class="case" id="case-ssa" aria-labelledby="case-ssa-title">
     <div class="case-shell">
       <div class="case-top">
-        <span class="case-code">P.03 / 团队项目</span>
+        <span class="case-code">P.02 / 团队项目</span>
         <button class="case-close" type="button" aria-label="关闭案例">
           <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
         </button>
       </div>
       <div class="case-scroll">
         <div class="case-intro">
-          <p class="case-kicker">Web 系统 / 2025</p>
-          <h2 id="case-teacher-title">教师智能助手</h2>
-          <p class="case-deck">把一节课里散落的互动收进一个界面：成绩、弹幕、问答、投票，都在同一个课堂上下文里。</p>
-        </div>
-
-        <div class="team-note">
-          <span>团队项目 / 组长</span>
-          <p>4 人协作，共 94 次提交，其中我提交 25 次。我担任前端组长，负责前端框架与路由、登录鉴权、ECharts 学情看板、课堂互动、AI 助手接入和最后的接口收拢。</p>
+          <p class="case-kicker">三维可视化 / 2026</p>
+          <h2 id="case-ssa-title">空间态势感知与碰撞预警系统</h2>
+          <p class="case-deck">把「一万七千颗目标里今天谁和谁靠得近」算清楚，并且把每一层排除、每一个假设都留在屏幕上让人复核。</p>
         </div>
 
         <figure class="case-figure">
-          <img src="assets/img/teacher-score-chart.webp" alt="教师智能助手成绩可视化页面，左侧为功能导航，右侧为 C001 班数学成绩分布柱状图" width="1280" height="889">
-          <figcaption>成绩可视化页面，实际运行界面。图表由 ECharts 渲染，数据来自本地 MySQL 中的 C001 班数学成绩。</figcaption>
+          <img src="assets/img/ssa-home.webp" alt="系统首页：深色星图背景，左侧是浩轨寻近标题，右侧是地球轨道示意图，底部四个实测数字" width="1600" height="1000">
+          <figcaption>首页底部的四个数字来自一次真实运行记录，不是示意图；右下角同时写着口径与免责声明。</figcaption>
         </figure>
 
         <div class="case-grid">
           <aside class="case-aside">
             <dl class="case-meta">
-              <div><dt>角色</dt><dd>前端组长 / 互动与大屏<br>接口联调 / 项目收尾</dd></div>
-              <div><dt>时间</dt><dd>2025</dd></div>
-              <div><dt>类型</dt><dd>多人协作 Web 系统</dd></div>
-              <div><dt>仓库</dt><dd><a href="https://gitee.com/sink-into-the-sea/teacher-intelligent-assistant" target="_blank" rel="noreferrer">Gitee <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a></dd></div>
+              <div><dt>角色</dt><dd>团队 2 人<br>我负责前端（三维场景与筛查界面）</dd></div>
+              <div><dt>时间</dt><dd>2026</dd></div>
+              <div><dt>类型</dt><dd>Web 平台 / 三维可视化</dd></div>
+              <div><dt>仓库</dt><dd><a href="https://gitee.com/sink-into-the-sea/ssa-conjunction-warning" target="_blank" rel="noreferrer">Gitee <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a></dd></div>
             </dl>
             <div class="case-stack">
               <span>技术栈</span>
               <ul class="chips">
-                <li>Vue 3</li><li>Element Plus</li><li>Pinia</li><li>ECharts</li><li>Flask</li><li>Socket.IO</li><li>MySQL</li><li>JWT</li>
+                <li>Vue 3</li><li>Vite</li><li>Element Plus</li><li>CesiumJS</li><li>ECharts</li><li>Canvas</li>
               </ul>
             </div>
           </aside>
@@ -749,137 +760,53 @@
           <div class="case-content">
             <section>
               <h3>问题</h3>
-              <p>一节课里，成绩、提问、投票和出勤散在不同工具里。老师要来回切页面，学生也不好意思当众举手。项目想把这些动作收进同一个课堂，让互动先发生，统计随后自动留下。</p>
+              <p>一万六千颗在轨目标、七天时间窗，纯网格搜索算不完；可如果只给一个“安全/危险”的结论，又没人敢拿来用。真正的难点是让每一步都能被复核——哪一层排除了谁、按什么门限、漏掉了什么。</p>
             </section>
             <section>
               <h3>我做了什么</h3>
               <ul class="case-list">
-                <li>从零搭 Vue 3 前端骨架：目录、路由、布局、请求封装、登录态与权限分流，协调前端组件拆分。</li>
-                <li>做 ECharts 学情看板与成绩可视化，把分数段、及格率和统计结果放进同一套查询流程。</li>
-                <li>做实时弹幕和问答：Socket.IO 同步两端状态，内容先审后发；问答侧接 TF-IDF 做知识推荐。</li>
-                <li>接入 AI 助手浮层，处理上下文、错误态和接口异常；推动 Cypress 前端自动化测试与收尾联调。</li>
+                <li>六屏导览首页：开场、背景、方法、沙盘、系统、边界。第一屏就把免责声明摆出来，不做“预警系统”的自我包装。</li>
+                <li>Cesium 离线三维工作台：地球、轨道、目标点、交会连线都可点选，时钟驱动，选中事件能看最近点与距离分解。</li>
+                <li>筛查漏斗：从编目、去重、高度带、同面降采样到精筛，逐层显示排除了多少、剩下多少，点开每一层看口径。</li>
+                <li>热力图、距离-时间曲线、事件档案、一键复算与报告导出；空数据、超时、缓存过期都有单独的状态文案。</li>
               </ul>
             </section>
             <section>
               <h3>两个取舍</h3>
               <div class="decision">
-                <div><span>先跑通一条链路</span><p>不做“所有模块一起开工”。先把登录、进课堂、发弹幕、提问、看到回复这条链路跑通，再往外长。</p></div>
-                <div><span>内容先审后发</span><p>课堂会投到大屏上，弹幕不是私聊。审核不是附加功能，是产品能进教室的前提。</p></div>
+                <div><span>只做风险提示，不做预警结论</span><p>产品上少了一个更唬人的卖点。但碰撞概率用的是简化协方差模型，敢说“预警”就得为后果负责，所以界面上每个数字都带假设与边界。</p></div>
+                <div><span>把“降采样”说成降采样</span><p>同面降采样不是物理排除：ΔΩ 大的目标仍可能交会。界面必须写明跨面接近不在范围内，否则就是在误导使用者。</p></div>
               </div>
             </section>
             <section>
               <h3>结果</h3>
               <div class="metrics">
-                <div><b>94</b><span>次团队提交</span><small>其中我提交 25 次</small></div>
-                <div><b>57</b><span>个 Vue 组件</span><small>覆盖课堂、成绩、考勤与后台</small></div>
-                <div><b>13</b><span>个 API 模块</span><small>前端统一请求与错误处理</small></div>
+                <div><b>16,894 → 561</b><span>颗目标筛到候选</span><small>高度带 + 同面降采样</small></div>
+                <div><b>21.8 s</b><span>单次筛查 / 120 s 预算</span><small>运行记录 #182</small></div>
+                <div><b>0</b><span>条 5 km 内事件</span><small>7 天窗口，实测记录</small></div>
               </div>
             </section>
           </div>
         </div>
 
         <figure class="case-gallery">
-          <img src="assets/img/teacher-login.webp" alt="教师智能助手登录页，左侧为品牌介绍，右侧为教师、学生、主任三种角色的登录表单" width="1280" height="800" loading="lazy">
-          <figcaption>登录页，实际运行界面。教师、学生、主任三种角色入口，登录后进入对应工作台。</figcaption>
+          <img src="assets/img/ssa-workbench.webp" alt="轨道比对工作台：深色三维地球上有密集的轨道弧线，标注了最近点与两个目标" width="1600" height="1000" loading="lazy">
+          <figcaption>轨道比对：两万多个时刻里最接近的一刻，落在这条连线上，下面同时给出距离、相对速度和分级。</figcaption>
         </figure>
 
-        <div class="flow" aria-label="课堂互动主流程">
-          <span>登录</span><i aria-hidden="true"></i><span>进入课堂</span><i aria-hidden="true"></i><span>发弹幕 / 提问</span><i aria-hidden="true"></i><span>教师回应</span><i aria-hidden="true"></i><span>留下记录</span>
-        </div>
+        <figure class="case-gallery">
+          <img src="assets/img/ssa-sandbox.webp" alt="开普勒沙盘：左侧三维地球与轨道，右侧是高度与倾角两个滑杆，实时显示周期与每天绕地圈数" width="1600" height="1000" loading="lazy">
+          <figcaption>导览里的沙盘：拖两个滑杆就能看出高度与倾角怎么改变一条轨道，公式结果直接标在图上。</figcaption>
+        </figure>
 
         <div class="case-next">
           <span>下一个</span>
-          <button type="button" data-next="hospital">医院排队叫号系统 <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+          <button type="button" data-next="coindairy">碎银集 CoinDiary <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
         </div>
       </div>
     </div>
   </dialog>
 
-  <!-- Case study: Hospital -->
-  <dialog class="case" id="case-hospital" aria-labelledby="case-hospital-title">
-    <div class="case-shell">
-      <div class="case-top">
-        <span class="case-code">P.04 / 团队项目</span>
-        <button class="case-close" type="button" aria-label="关闭案例">
-          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
-        </button>
-      </div>
-      <div class="case-scroll">
-        <div class="case-intro">
-          <p class="case-kicker">Web 系统 / 2025</p>
-          <h2 id="case-hospital-title">医院排队叫号系统</h2>
-          <p class="case-deck">从挂号到叫号，把“还要等多久”变成一个看得见的状态。</p>
-        </div>
-
-        <div class="team-note">
-          <span>团队项目</span>
-          <p>团队协作，主仓库共 133 次提交，其中我提交 46 次；Vue 版本另有 6 次。我负责登录注册、患者与医生信息管理、医生个人中心、数据统计、队列与签到。</p>
-        </div>
-
-        <figure class="case-figure">
-          <img src="assets/img/hospital-dashboard.webp" alt="医院排队叫号系统 Vue 版本的医生端控制台，显示今日预约、总患者数、已完成诊疗和今日预约列表" width="1280" height="889">
-          <figcaption>医生端控制台，实际运行界面。截图来自仓库中的 Vue 版本，展示今日预约、患者状态和快捷操作。</figcaption>
-        </figure>
-
-        <div class="case-grid">
-          <aside class="case-aside">
-            <dl class="case-meta">
-              <div><dt>角色</dt><dd>账号与权限 / 信息管理<br>数据统计 / 队列与签到</dd></div>
-              <div><dt>时间</dt><dd>2025</dd></div>
-              <div><dt>类型</dt><dd>多人协作 Web 系统</dd></div>
-              <div><dt>仓库</dt><dd><a href="https://gitee.com/li-haoandilxy/hospital-queuing-and-calling" target="_blank" rel="noreferrer">主仓库 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a><br><a href="https://gitee.com/li-haoandilxy/hospital-vue" target="_blank" rel="noreferrer">Vue 版本 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a></dd></div>
-            </dl>
-            <div class="case-stack">
-              <span>技术栈</span>
-              <ul class="chips">
-                <li>Java 11</li><li>Servlet</li><li>JSP</li><li>MySQL</li><li>Vue 3</li><li>Element Plus</li><li>Axios</li>
-              </ul>
-            </div>
-          </aside>
-
-          <div class="case-content">
-            <section>
-              <h3>问题</h3>
-              <p>挂号、候诊、签到、叫号和缴费分散在不同窗口和页面里。患者不知道前面还有几个人，医护人员也需要一个能看到队列状态、又能留下记录的地方。</p>
-            </section>
-            <section>
-              <h3>我做了什么</h3>
-              <ul class="case-list">
-                <li>完成注册登录、患者与医生信息管理、医生个人中心和后台统计模块，打通 JSP/Servlet 与 MySQL。</li>
-                <li>参与队列与签到流程：维护队列状态、处理叫号和签到、补齐异常情况下的返回路径。</li>
-                <li>在 Vue 版本里继续做排队与签到页面，处理表单校验、权限判断和接口联调。</li>
-                <li>修注册、扣费记录、性别传参、登录跳转等边界问题，收敛页面里的错误提示和空数据状态。</li>
-              </ul>
-            </section>
-            <section>
-              <h3>两个取舍</h3>
-              <div class="decision">
-                <div><span>状态先于界面</span><p>候诊屏是抬头看一眼就要读懂的。先定清楚“等待、已签到、叫号中、已完成”的状态，再决定颜色和字号。</p></div>
-                <div><span>流程必须闭合</span><p>医疗流程不能留下孤立记录。每个动作都要能返回、能撤销、能在列表里找到，哪怕界面因此少一点装饰。</p></div>
-              </div>
-            </section>
-            <section>
-              <h3>结果</h3>
-              <div class="metrics">
-                <div><b>133</b><span>次团队提交</span><small>其中我提交 46 次</small></div>
-                <div><b>88</b><span>个 Java 文件</span><small>账号、队列、统计与业务模块</small></div>
-                <div><b>56</b><span>个 JSP 页面</span><small>患者、医生与管理员三端</small></div>
-              </div>
-            </section>
-          </div>
-        </div>
-
-        <div class="flow" aria-label="患者就诊主流程">
-          <span>注册 / 登录</span><i aria-hidden="true"></i><span>选择科室</span><i aria-hidden="true"></i><span>挂号</span><i aria-hidden="true"></i><span>签到候诊</span><i aria-hidden="true"></i><span>叫号就诊</span>
-        </div>
-
-        <div class="case-next">
-          <span>回到开头</span>
-          <button type="button" data-next="disklens">DiskLens <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
-        </div>
-      </div>
-    </div>
-  </dialog>
 
   <script src="assets/app.js" defer></script>
 </body>

@@ -4,27 +4,22 @@
   document.documentElement.classList.add("js");
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var projects = ["disklens", "coindairy", "teacher", "hospital"];
+  var projects = ["aigc", "ssa", "coindairy"];
   var meta = {
-    disklens: {
-      type: "个人项目 / 桌面工具",
-      title: "DiskLens",
-      desc: "89 个 TypeScript 文件，只为一件事：让你敢按下删除。"
+    aigc: {
+      type: "团队项目 / 前端负责人",
+      title: "AIGC 有声书系统",
+      desc: "111 次提交里我写了 38 次，全部落在 Web 前端。"
+    },
+    ssa: {
+      type: "团队项目 / 三维可视化",
+      title: "空间态势感知",
+      desc: "把一万六千颗在轨目标筛到几百个候选，再在三维场景里比对轨道。"
     },
     coindairy: {
       type: "个人项目 / Android",
       title: "碎银集 CoinDiary",
       desc: "把每日预算做成一张小票，让“今天花了多少”一眼可见。"
-    },
-    teacher: {
-      type: "团队项目 / Web 系统",
-      title: "教师智能助手",
-      desc: "4 人协作，我担任前端组长，负责课堂互动、学情看板与 AI 助手接入。"
-    },
-    hospital: {
-      type: "团队项目 / Web 系统",
-      title: "医院排队叫号",
-      desc: "团队协作，我负责账号、信息管理、统计、队列与签到。"
     }
   };
 
@@ -419,7 +414,7 @@
   });
 
   function syncFromHash() {
-    var match = window.location.hash.match(/^#work-(disklens|coindairy|teacher|hospital)$/);
+    var match = window.location.hash.match(/^#work-(aigc|ssa|coindairy)$/);
     var openDialog = document.querySelector("dialog.case[open]");
     if (match) {
       openCase(match[1], null, { replaceHash: true });
@@ -485,4 +480,154 @@
     document.body.removeChild(textarea);
     return ok;
   }
+
+  /* 留言板：后端地址留空时自动退回「复制到邮件」，不会出现提交无反应 */
+  var WALL_API = "";
+
+  var wallForm = document.getElementById("wall-form");
+  var wallList = document.getElementById("wall-list");
+  var wallEmpty = document.getElementById("wall-empty");
+  var wallTotal = document.getElementById("wall-total");
+  var wallStatus = document.getElementById("wall-status");
+  var wallCount = document.getElementById("wall-count");
+  var wallMessage = document.getElementById("wall-message");
+  var wallSubmit = document.getElementById("wall-submit");
+  var emailForWall = "3141159929@qq.com";
+
+  function wallSay(text, kind) {
+    if (!wallStatus) return;
+    wallStatus.textContent = text || "";
+    wallStatus.className = "wall-status" + (kind ? " is-" + kind : "");
+  }
+
+  function wallTime(value) {
+    if (!value) return "";
+    var date = new Date(value);
+    if (isNaN(date.getTime())) return "";
+    var pad = function (n) { return String(n).padStart(2, "0"); };
+    return date.getFullYear() + "-" + pad(date.getMonth() + 1) + "-" + pad(date.getDate()) +
+      " " + pad(date.getHours()) + ":" + pad(date.getMinutes());
+  }
+
+  function renderWall(items) {
+    if (!wallList) return;
+    wallList.textContent = "";
+    if (!items.length) {
+      if (wallEmpty) wallList.appendChild(wallEmpty);
+      if (wallTotal) wallTotal.textContent = "0 条";
+      return;
+    }
+    if (wallTotal) wallTotal.textContent = items.length + " 条";
+    items.forEach(function (item) {
+      var li = document.createElement("li");
+      li.className = "wall-item";
+
+      var head = document.createElement("div");
+      head.className = "wall-item-head";
+      var name = document.createElement("span");
+      name.className = "wall-item-name";
+      name.textContent = item.name || "匿名";
+      var time = document.createElement("span");
+      time.className = "wall-item-time";
+      time.textContent = wallTime(item.created_at);
+      head.appendChild(name);
+      head.appendChild(time);
+
+      var text = document.createElement("p");
+      text.className = "wall-item-text";
+      text.textContent = item.message || "";
+
+      li.appendChild(head);
+      li.appendChild(text);
+      wallList.appendChild(li);
+    });
+  }
+
+  function loadWall() {
+    if (!wallList) return;
+    if (!WALL_API) {
+      renderWall([]);
+      if (wallEmpty) {
+        wallEmpty.textContent = "留言区还在接后台。想先说两句的话，直接发邮件给我，我会看到。";
+      }
+      wallSay("留言区暂未开放，可以先把建议发到邮箱。");
+      return;
+    }
+    fetch(WALL_API, { headers: { Accept: "application/json" } })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        renderWall(Array.isArray(data.messages) ? data.messages : []);
+      })
+      .catch(function () {
+        wallSay("留言列表没加载出来，稍后刷新试试。", "error");
+        renderWall([]);
+        if (wallEmpty) wallEmpty.textContent = "留言暂时读不出来。";
+      });
+  }
+
+  if (wallMessage && wallCount) {
+    wallMessage.addEventListener("input", function () {
+      wallCount.textContent = String(wallMessage.value.length);
+    });
+  }
+
+  if (wallForm) {
+    wallForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var name = (document.getElementById("wall-name").value || "").trim();
+      var contact = (document.getElementById("wall-contact").value || "").trim();
+      var message = (wallMessage.value || "").trim();
+
+      if (!name) {
+        wallSay("留个称呼吧，随便写个昵称也行。", "error");
+        document.getElementById("wall-name").focus();
+        return;
+      }
+      if (message.length < 4) {
+        wallSay("再多写几个字？至少 4 个字。", "error");
+        wallMessage.focus();
+        return;
+      }
+
+      if (!WALL_API) {
+        var body = message + "\n\n—— " + name + (contact ? "（" + contact + "）" : "");
+        window.location.href = "mailto:" + emailForWall +
+          "?subject=" + encodeURIComponent("作品集留言：" + name) +
+          "&body=" + encodeURIComponent(body);
+        wallSay("已打开你的邮件客户端，发送后我就能收到。", "ok");
+        return;
+      }
+
+      if (wallSubmit) wallSubmit.disabled = true;
+      wallSay("正在提交…");
+      fetch(WALL_API, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: name, contact: contact, message: message })
+      })
+        .then(function (res) {
+          return res.json().then(function (data) {
+            if (!res.ok) throw new Error(data && data.error ? data.error : "HTTP " + res.status);
+            return data;
+          });
+        })
+        .then(function () {
+          wallForm.reset();
+          if (wallCount) wallCount.textContent = "0";
+          wallSay("收到了，谢谢。留言已公开发布。", "ok");
+          loadWall();
+        })
+        .catch(function (error) {
+          wallSay(error.message || "提交失败，稍后再试，或直接发邮件。", "error");
+        })
+        .then(function () {
+          if (wallSubmit) wallSubmit.disabled = false;
+        });
+    });
+  }
+
+  loadWall();
 })();
