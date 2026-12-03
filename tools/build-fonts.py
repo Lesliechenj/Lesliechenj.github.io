@@ -30,8 +30,13 @@ GLYPHS = ROOT / "assets" / "fonts" / "glyphs.txt"
 SOURCES = [
     ROOT / "index.html",
     ROOT / "404.html",
+    ROOT / "design.html",
     ROOT / "assets" / "app.js",
+    ROOT / "assets" / "wall.js",
+    ROOT / "assets" / "demo.js",
+    ROOT / "assets" / "design.js",
     ROOT / "assets" / "styles.css",
+    ROOT / "assets" / "design.css",
 ]
 
 # 字体源文件 → 输出文件。可以用环境变量覆盖路径（换电脑时不用改脚本）
@@ -96,7 +101,12 @@ def collect_chars() -> tuple[str, dict[str, int]]:
             continue
         raw = path.read_text(encoding="utf-8")
         text = strip_comments(raw, path.suffix)
-        chars = {ch for ch in text if ch >= " " and ch not in "\u3000"}
+        chars = {
+            ch for ch in text
+            if ch >= " " and ch not in "\u3000"
+            # 假名只出现在矩阵皮肤的字符雨里，那处指定了 Courier New，不走中文字体
+            and not ("\u3040" <= ch <= "\u30ff")
+        }
         stats[str(path.relative_to(ROOT)).replace("\\", "/")] = len(chars)
         seen |= chars
 

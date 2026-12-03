@@ -1550,6 +1550,15 @@ section {
 .wall-form {
   display: grid;
   gap: 18px;
+  align-content: start;
+}
+
+/* 桌面端：右侧留言比表单长时，表单跟着滚 */
+@media (min-width: 861px) {
+  .wall-form {
+    position: sticky;
+    top: 96px;
+  }
 }
 
 .wall-field {
@@ -1595,9 +1604,8 @@ section {
 
 .wall-field input:focus-visible,
 .wall-field textarea:focus-visible {
-  outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(223, 63, 39, 0.16);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 .wall-actions {
@@ -1629,6 +1637,13 @@ section {
   color: var(--accent-strong);
 }
 
+.wall-note {
+  margin: -6px 0 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--ink-3);
+}
+
 .wall-board {
   border: 1px solid var(--line);
   background: var(--card);
@@ -1650,12 +1665,11 @@ section {
   margin: 0;
   padding: 0;
   list-style: none;
-  max-height: 480px;
-  overflow-y: auto;
 }
 
 .wall-item {
-  padding: 16px 18px;
+  position: relative;
+  padding: 18px;
   border-bottom: 1px solid var(--line);
 }
 
@@ -1682,7 +1696,7 @@ section {
 }
 
 .wall-item-text {
-  margin: 6px 0 0;
+  margin: 8px 0 0;
   font-size: 14px;
   line-height: 1.75;
   color: var(--ink-2);
@@ -1695,6 +1709,147 @@ section {
   font-size: 13px;
   line-height: 1.7;
   color: var(--ink-3);
+}
+
+.wall-empty.is-error p {
+  margin: 0 0 12px;
+  color: var(--accent-strong);
+}
+
+.wall-empty.is-offline {
+  padding: 32px 18px 34px;
+}
+
+.wall-empty.is-offline p {
+  margin: 0 0 12px;
+}
+
+.wall-empty .empty-title {
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.empty-mail {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--accent-strong);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 1px;
+}
+
+.empty-mail:hover {
+  color: var(--accent);
+}
+
+.wall-retry {
+  padding: 6px 14px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.wall-retry:hover {
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+
+/* 蜜罐：真人看不见，机器人会填 */
+.wall-gotcha {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* 读取中的骨架 */
+.wall-skeleton {
+  display: grid;
+  gap: 9px;
+  padding: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.wall-skeleton:last-child {
+  border-bottom: 0;
+}
+
+.skeleton-line {
+  display: block;
+  height: 9px;
+  background: var(--line-strong);
+  animation: skeleton-pulse 1.6s ease-in-out infinite;
+}
+
+.skeleton-line.is-name {
+  width: 78px;
+  height: 11px;
+}
+
+.skeleton-line.is-text {
+  width: 100%;
+}
+
+.skeleton-line.is-short {
+  width: 62%;
+}
+
+.wall-skeleton:nth-child(2) .skeleton-line {
+  animation-delay: 0.18s;
+}
+
+.wall-skeleton:nth-child(3) .skeleton-line {
+  animation-delay: 0.36s;
+}
+
+@keyframes skeleton-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+/* 刚发表的那条 */
+.wall-item.is-new::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  background: var(--accent);
+}
+
+.wall-item.is-new {
+  animation: wall-flash 2.6s ease-out 1;
+}
+
+@keyframes wall-flash {
+  0%, 45% { background: rgba(223, 63, 39, 0.08); }
+  100% { background: transparent; }
+}
+
+.wall-count.is-warn b {
+  color: var(--accent-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-line,
+  .wall-item.is-new {
+    animation: none;
+  }
 }
 
 
@@ -1731,6 +1886,26 @@ section {
   font-size: 12.5px;
   line-height: 1.8;
   color: var(--ink-3);
+}
+
+.try-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  padding-bottom: 4px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--accent-strong);
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent-soft);
+  transition: border-color 0.2s ease, gap 0.2s ease;
+}
+
+.try-more:hover {
+  border-bottom-color: var(--accent);
+  gap: 16px;
 }
 
 /* 阅读器 */

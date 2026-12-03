@@ -451,7 +451,7 @@
           <p class="about-big reveal">我的起点不是“我要做一个网站”，<br>而是“这东西怎么这么难用”。</p>
           <div class="about-copy reveal">
             <p>我是陈俊豪，南昌航空大学软件工程专业 2027 届本科生。后来发现，把难用的地方改顺，需要同时懂一点产品、一点前端、一点后端，于是都学了。现在更愿意做那种“用完不会特别注意到界面”的工具。</p>
-            <p>做过有声书系统的前端负责人——整套 Web 界面、阅读器、播放器和主题皮肤都是我一个人写的；也在空间态势感知项目里负责三维场景与筛查界面。做项目时，我习惯先画流程和状态，再写界面；先想空数据、失败和撤销，再想动效。团队项目里，我会主动把接口、路由和边界条件收拢，尽量不让问题留到最后一晚。</p>
+            <p>做过有声书系统的前端负责人：整套 Web 界面、阅读器、播放器和主题皮肤都是我一个人写的；也在空间态势感知项目里负责三维场景与筛查界面。做项目时，我习惯先画流程和状态，再写界面；先想空数据、失败和撤销，再想动效。团队项目里，我会主动把接口、路由和边界条件收拢，尽量不让问题留到最后一晚。</p>
           </div>
           <dl class="facts reveal">
             <div><dt>现在</dt><dd>2027 届本科，求职前端 / 全栈</dd></div>
@@ -468,38 +468,44 @@
       <div class="wall-inner">
         <div class="section-head reveal">
           <h2 id="wall-title">留言板。</h2>
-          <p>看完有什么建议、发现哪句话写错了，或者只是想打个招呼，都可以留在这里。留言会公开显示，我这边也能收到通知。</p>
+          <p>看到错别字、觉得哪块交互别扭，或者只是想打个招呼，都可以写在这里。留言会公开显示，联系方式只有我能看到。</p>
         </div>
 
         <div class="wall-grid">
           <form class="wall-form reveal" id="wall-form" novalidate>
             <div class="wall-field">
               <label for="wall-name">怎么称呼</label>
-              <input id="wall-name" name="name" type="text" maxlength="24" required autocomplete="name" placeholder="昵称就行">
+              <input id="wall-name" name="name" type="text" maxlength="24" required autocomplete="nickname" placeholder="昵称就行">
             </div>
             <div class="wall-field">
-              <label for="wall-contact">联系方式 <span>选填，不会公开</span></label>
-              <input id="wall-contact" name="contact" type="text" maxlength="60" placeholder="邮箱 / 微信，方便我回你">
+              <label for="wall-contact">联系方式 <span>选填，不公开</span></label>
+              <input id="wall-contact" name="contact" type="text" maxlength="60" autocomplete="off" placeholder="邮箱 / 微信，方便我回你">
             </div>
             <div class="wall-field">
-              <label for="wall-message">想说的话</label>
+              <label for="wall-message">想说的话 <span>⌘/Ctrl + Enter 发送</span></label>
               <textarea id="wall-message" name="message" rows="4" maxlength="400" required placeholder="随便说说，最多 400 字"></textarea>
             </div>
+            <p class="wall-gotcha" aria-hidden="true">
+              <label for="wall-gotcha">这一栏留空</label>
+              <input id="wall-gotcha" name="website" type="text" tabindex="-1" autocomplete="off">
+            </p>
             <div class="wall-actions">
               <button class="button button-solid" type="submit" id="wall-submit">发表留言</button>
-              <span class="wall-count"><b id="wall-count">0</b> / 400</span>
+              <span class="wall-count"><b id="wall-count">0</b><span> / 400</span></span>
             </div>
             <p class="wall-status" id="wall-status" role="status" aria-live="polite"></p>
+            <p class="wall-note" id="wall-note">提交后几秒内就会出现在右边，不用刷新。想删掉或改一句，发邮件给我就行。</p>
           </form>
 
           <div class="wall-board reveal">
             <div class="wall-board-head">
               <span>最近的留言</span>
-              <span id="wall-total">—</span>
+              <span id="wall-total">读取中</span>
             </div>
-            <ol class="wall-list" id="wall-list">
-              <li class="wall-empty" id="wall-empty">还没人留言。第一条可以是你。</li>
-            </ol>
+            <ol class="wall-list" id="wall-list" aria-busy="true" aria-live="polite"></ol>
+            <noscript>
+              <p class="wall-empty">留言板需要 JavaScript。不想开的话，直接发邮件给我也一样。</p>
+            </noscript>
           </div>
         </div>
       </div>
@@ -579,14 +585,14 @@
           <div class="case-content">
             <section>
               <h3>问题</h3>
-              <p>小说转有声书的产品大多停在“选一个音色，整本念完”。可一本 13 章的书，章节要切、音色要分角色、试听要来回切、换台设备还想接着上次的位置听——这些事现在都得手工做。</p>
+              <p>小说转有声书的产品大多停在“选一个音色，整本念完”。可一本 13 章的书，章节要切、音色要分角色、试听要来回切、换台设备还想接着上次的位置听，这些事现在都得手工做。</p>
             </section>
             <section>
               <h3>我做了什么</h3>
               <ul class="case-list">
-                <li>8 套皮肤从设计稿落到代码：把颜色、圆角、阴影收进一层 CSS 变量，切换零刷新、刷新后还记得上次选的哪套。</li>
+                <li>10 套主题与 5 款播放器皮肤从设计稿落到代码：把颜色、圆角、阴影收进一层 CSS 变量，切换零刷新、刷新后还记得上次选的哪套。</li>
                 <li>类纸阅读器：CSS 多列分页与上下滚动两种模式，用「当前起始段落」做唯一锚点，翻页、滚动、跟读高亮和播放条共用同一个位置。</li>
-                <li>播放器：跨页面常驻的迷你条、可折叠成右下角小胶囊、5 套皮肤、卡拉 OK 逐句高亮、0.5–2 倍速。</li>
+                <li>播放器：跨页面常驻的迷你条、可折叠成右下角小胶囊、5 套皮肤、卡拉 OK 逐句高亮、0.5 到 2 倍速。</li>
                 <li>书架与设置：四格封面的文件夹视图、拖拽整理、批量管理；设置页从长表单改成侧栏分类 + 详情页。</li>
               </ul>
             </section>
@@ -629,7 +635,11 @@
                   </div>
                 </div>
               </div>
-              <p class="try-foot">翻页用的是 CSS 多列排版，跟读高亮和翻页共用同一个位置——真实项目里也是这个思路，只是那边还多了章节、书签和倍速。</p>
+              <p class="try-foot">翻页用的是 CSS 多列排版，跟读高亮和翻页共用同一个位置。真实项目里也是这个思路，只是那边还多了章节、书签和倍速。</p>
+              <a class="try-more" href="design.html">
+                看完整的前端设计：五款播放器皮肤、十套主题、迷你条折叠
+                <span aria-hidden="true">→</span>
+              </a>
             </section>
 
             <section>
@@ -796,7 +806,7 @@
           <div class="case-content">
             <section>
               <h3>问题</h3>
-              <p>一万六千颗在轨目标、七天时间窗，纯网格搜索算不完；可如果只给一个“安全/危险”的结论，又没人敢拿来用。真正的难点是让每一步都能被复核——哪一层排除了谁、按什么门限、漏掉了什么。</p>
+              <p>一万六千颗在轨目标、七天时间窗，纯网格搜索算不完；可如果只给一个“安全/危险”的结论，又没人敢拿来用。真正的难点是让每一步都能被复核：哪一层排除了谁、按什么门限、漏掉了什么。</p>
             </section>
             <section>
               <h3>我做了什么</h3>
@@ -818,7 +828,7 @@
                 <div class="orbit-bar">
                   <button type="button" class="reader-btn" id="orbit-play" aria-pressed="false">播放</button>
                   <input type="range" id="orbit-time" min="0" max="600" step="1" value="0" aria-label="时间轴">
-                  <output class="orbit-readout" id="orbit-readout">距离 — · —</output>
+                  <output class="orbit-readout" id="orbit-readout">距离 · 待计算</output>
                 </div>
               </div>
               <p class="try-foot">这里把三维场景压成二维，只保留「两个目标在同一段时间里靠得多近」这一件事。真实系统里还有高度带、轨道面夹角与概率计算，判定逻辑是同一套。</p>
@@ -854,7 +864,7 @@
 
         <figure class="case-gallery">
           <img src="assets/img/ssa-catalog.webp" alt="全卫星信息页：16,924 颗在轨目标的编目，中间是按高度与倾角铺开的分布散点，左侧列出星链 11160 颗等分类数量，底部是卫星名称与 NORAD 编号表格" width="2000" height="1250" loading="lazy">
-          <figcaption>编目页：16 924 颗目标按高度与倾角铺开，光星链一个星座就占 11 160 颗。同面目标扎堆到什么程度，图上一眼就能看出来——这也是后面非做降采样不可的原因。</figcaption>
+          <figcaption>编目页：16 924 颗目标按高度与倾角铺开，光星链一个星座就占 11 160 颗。同面目标扎堆到什么程度，图上一眼就能看出来，这也是后面非做降采样不可的原因。</figcaption>
         </figure>
 
         <div class="case-next">
@@ -866,6 +876,13 @@
   </dialog>
 
 
+  <script>
+    /* 留言板后端：整站跑在 Flask 上时留空（走同源 /api/messages）；
+       只把静态页放在 GitHub Pages 时，填 Flask 服务的绝对地址，例如
+       window.WALL_CONFIG = { api: "https://yourname.pythonanywhere.com/api/messages" }; */
+    window.WALL_CONFIG = { api: "" };
+  </script>
+  <script src="assets/wall.js" defer></script>
   <script src="assets/app.js" defer></script>
   <script src="assets/demo.js" defer></script>
 </body>

@@ -13,7 +13,7 @@
 - 案例详情：问题、我做了什么、可在页面里直接操作的「试一试」、两个取舍、结果数据、技术栈、仓库链接
 - 做法：三条工作原则，每条都对应真实项目里的具体决定
 - 能力矩阵：只列项目里真正用过的技术
-- 留言板：访客提交建议，公开显示，我这边能收到
+- 留言板：访客提交建议，公开显示，带管理页可以查看联系方式和下架
 - 关于与联系：真实姓名、学校、邮箱一键复制、GitHub、Gitee
 
 ## 交互与实现
@@ -26,7 +26,10 @@
 - 全站键盘可操作，焦点环、跳过导航、屏幕阅读器标签齐全
 - 作品预览统一套设备外框：桌面项目是浏览器窗口，手机项目是手机外框，截图底部渐隐到页面底色，避免大块裁切
 - 两个案例内嵌可操作的演示：有声书是 CSS 多列翻页 + 逐句跟读高亮 + 三套皮肤；卫星是 canvas 二维轨道接近，拖时间轴即可看到擦过过程
+- AIGC 另有独立的 [design.html](design.html) 前端设计页：五款播放器皮肤、十套主题、迷你条折叠，全部是真实样式而非静态截图
 - 演示在对话框关闭后自动停止动画，不占用后台资源
+- 留言板有骨架屏、相对时间（刚刚 / 12 分钟前）、提交后置顶并高亮、失败可重试；`⌘/Ctrl + Enter` 直接发送
+- 没有后端时不会「点了没反应」：自动退回邮件，把内容填好再打开客户端
 - 中文字体按实际用字子集化，两个 WOFF2 共约 400KB
 - 截图转为 WebP，首屏图片带尺寸，避免布局抖动
 - 案例截图来自项目实际运行：两个项目都在本机真实启动后截取
@@ -52,26 +55,53 @@ python flask_app.py        # http://127.0.0.1:5000
 
 ## 留言板
 
-留言走一个很小的 Flask 后端，数据存在 `instance/messages.db`（SQLite），表结构在 `flask_app.py` 里自动创建。接口只有三个：
+留言走一个很小的 Flask 后端，数据存在 `instance/messages.db`（SQLite），表结构在 `flask_app.py` 里自动创建。
 
 | 接口 | 说明 |
 |---|---|
 | `GET /api/messages?limit=30` | 最近的公开留言 |
 | `POST /api/messages` | 提交留言（称呼 / 联系方式 / 内容） |
-| `POST /api/messages/<id>/hide` | 下架一条留言，需要 `WALL_ADMIN_TOKEN` |
+| `POST /api/messages/<id>/hide` | 下架一条留言，需要管理口令 |
+| `GET /admin?token=…` | 管理页：全部留言、联系方式、IP、下架、导出 |
+| `GET /admin/export.csv?token=…` | 导出 CSV，带 BOM，Excel 打开不乱码 |
 
-带了基本防滥用：同一 IP 20 秒只能发一条，内容去标签、限长 400 字，联系方式只入库不公开。跨域只允许 `lesliechenj.github.io` 和本机调试地址。
+防滥用：同一 IP 20 秒只能发一条，蜜罐字段拦机器人，内容去标签、限 400 字、链接超过 2 个拒收，联系方式只入库不公开。跨域只允许 `lesliechenj.github.io` 和本机调试地址。
 
-### 接上后端的两步
+### 管理口令
 
-1. 找一台能跑 Python 的免费主机（推荐 PythonAnywhere，磁盘持久；Render 的免费实例重启会丢 SQLite 文件）。
-2. 把地址填进 `assets/app.js` 里的 `WALL_API`：
+`/admin` 要口令才进得去，按顺序读：
 
-```js
-var WALL_API = "https://你的用户名.pythonanywhere.com/api/messages";
+1. 环境变量 `WALL_ADMIN_TOKEN`
+2. 文件 `instance/admin_token.txt`（一行口令）
+
+本地试：
+
+```bash
+echo "换成你自己的口令" > instance/admin_token.txt
+python flask_app.py
+# 打开 http://127.0.0.1:5000/admin
 ```
 
-没填的时候不会报错：点提交会自动打开邮件客户端，把留言发到我的邮箱。
+`instance/` 在 `.gitignore` 里，口令和留言都不会被提交。
+
+### 接上后端
+
+前端在 `index.html` 底部读一个配置对象：
+
+```html
+<script>
+  window.WALL_CONFIG = { api: "" };
+</script>
+```
+
+- 整站跑在 Flask 上（本机、PythonAnywhere）：留空，自动走同源 `/api/messages`。
+- 只有静态页在 GitHub Pages 上：填后端的绝对地址。
+
+```js
+window.WALL_CONFIG = { api: "https://你的用户名.pythonanywhere.com/api/messages" };
+```
+
+两种情况都不用改 `assets/wall.js`。留空又不在 Flask 上时，点提交会打开邮件客户端，把写好的内容带进去，不会出现点了没反应。
 
 ## 免费部署
 
@@ -86,9 +116,20 @@ var WALL_API = "https://你的用户名.pythonanywhere.com/api/messages";
 
 ### PythonAnywhere（放留言后端）
 
-1. 注册后开一个 Flask Web App，Python 版本选 3.10。
-2. 把整个目录上传（或从 Git 克隆），Source code 指向这个目录。
-3. 编辑 WSGI 配置文件：
+免费版磁盘是持久的，SQLite 不会因为重启丢掉，比 Render 的免费实例合适。
+
+1. 注册后进 **Web** → **Add a new web app** → **Flask** → Python 3.10（或更新版本）。
+2. 上传代码，二选一：
+   - 在 **Consoles → Bash** 里克隆：`git clone https://github.com/Lesliechenj/Lesliechenj.github.io.git leslie-portfolio`
+   - 或在 **Files** 里把项目打包成 zip 上传，再用 `unzip` 解开
+3. 装依赖：
+
+```bash
+cd ~/leslie-portfolio
+pip3 install --user -r requirements.txt   # 提示找不到 pip3 就用 pip3.10
+```
+
+4. 编辑 Web 页面上的 WSGI 配置文件：
 
 ```python
 import sys
@@ -100,19 +141,24 @@ if path not in sys.path:
 from flask_app import app as application
 ```
 
-4. 在 Web 页面的 Environment variables 里可以加 `WALL_ADMIN_TOKEN`（下架留言用）。
-5. Reload 后访问 `https://你的用户名.pythonanywhere.com/`，页面和接口一起可用；再把 `WALL_API` 指向它，GitHub Pages 上的留言板就通了。
+5. 建管理口令：在 **Files** 里打开 `leslie-portfolio/instance/`，新建 `admin_token.txt`，写一行口令。没有它进不去 `/admin`。
+6. 点 **Reload**，访问 `https://你的用户名.pythonanywhere.com/`，页面和留言板同时可用。
+7. 如果站点继续留在 GitHub Pages：把 `index.html` 里的 `api` 填成 `https://你的用户名.pythonanywhere.com/api/messages`，推一次，GitHub 上的留言板就通了。
+
+免费账号每三个月要去点一次续期，否则 web app 会被停掉。
 
 ### Render
 
-仓库里的 `render.yaml` 已配置为静态站点。若要跑留言后端，需要改成 Web Service 并挂持久磁盘（免费实例的磁盘是临时的，重启会丢 SQLite）。
+`render.yaml` 已改成 Python Web Service，可以直接部署。但它免费实例的磁盘是临时的，重新部署会清空 SQLite；要长期留着留言，还是用 PythonAnywhere。
 
 ## 修改内容
 
 - 文案和项目详情：`index.html`
 - 颜色、字体、响应式：`assets/styles.css`
-- 作品切换、预览、弹窗、主题、复制邮箱、留言板：`assets/app.js`
-- 留言接口：`flask_app.py`
+- 作品切换、预览、弹窗、主题、复制邮箱：`assets/app.js`
+- 留言板：`assets/wall.js`
+- 案例里的可操作演示：`assets/demo.js`
+- 留言接口与管理页：`flask_app.py`
 - 项目截图：`assets/img/`
 - 字体子集：`assets/fonts/`
 - 字体子集脚本：`tools/build-fonts.py`
@@ -124,7 +170,7 @@ pip install fonttools brotli   # 只需装一次
 python tools/build-fonts.py
 ```
 
-脚本会自己扫 `index.html`、`404.html`、`assets/app.js`、`assets/styles.css` 里出现的所有字，
+脚本会自己扫 `index.html`、`404.html`、`assets/*.js`、`assets/styles.css` 里出现的所有字，
 重写 `assets/fonts/glyphs.txt`，再重新生成两个 WOFF2，最后打印体积变化。
 只想看会新增哪些字、不动文件，就加 `--check`。
 
