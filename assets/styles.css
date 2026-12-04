@@ -767,8 +767,24 @@ section {
   font-size: 7px;
 }
 
+/* 样本卡的封面已经铺满，底部那层渐隐会把截图下半截冲淡，去掉 */
+.spec-card .device-screen::after {
+  display: none;
+}
+
+/* 横截图在竖卡片里必然被裁掉右半边，右侧留一小段渐隐，切口不至于像张断图 */
+.spec-card .device-desktop .device-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0) 88%, var(--fade, var(--card)) 100%);
+}
+
+/* 手机竖图在 4:5 卡片里按 48% 宽会撑出上下边界，缩一点让它完整待在封面里 */
 .spec-card .device-phone {
-  width: 48%;
+  width: 42%;
   border-width: 4px;
   border-radius: 16px;
 }
@@ -977,10 +993,13 @@ section {
   background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 52%, var(--fade, var(--card)) 100%);
 }
 
-/* 样本卡面积小，放大取景让界面里的字还能看清 */
+/* 样本卡面积小，横截图按 cover 铺满封面区（左上对齐，保住标题）
+   不这么做的话，竖卡片里横图只能占上半截，下半截全空 */
 .spec-card .device-main {
-  width: 152%;
-  max-width: none;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
 }
 
 .cover-aigc {
@@ -991,12 +1010,39 @@ section {
   background: #f1f0ea;
 }
 
+/* 标题栏跟着封面走：浅色封面配浅色栏，深色主题下才不会冒出一条灰带 */
+.cover-aigc .device-bar {
+  background: #f1f0ea;
+  border-bottom-color: rgba(17, 20, 26, 0.08);
+}
+
+.cover-aigc .device-bar em {
+  color: #8c8877;
+}
+
+.cover-aigc .device-bar i {
+  background: #c9c4b4;
+}
+
 .cover-ssa {
   --fade: #0a0c10;
 }
 
 .cover-ssa .device-screen {
   background: #0a0c10;
+}
+
+.cover-ssa .device-bar {
+  background: #101318;
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.cover-ssa .device-bar em {
+  color: #7d8794;
+}
+
+.cover-ssa .device-bar i {
+  background: #39414d;
 }
 
 .device-phone {
