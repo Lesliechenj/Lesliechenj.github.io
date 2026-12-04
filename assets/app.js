@@ -262,9 +262,20 @@
   var workRows = Array.prototype.slice.call(document.querySelectorAll(".work-row"));
   var previewSlides = Array.prototype.slice.call(document.querySelectorAll(".preview-slide"));
   var previewIndex = document.getElementById("preview-index");
+  var previewBox = document.getElementById("work-preview");
+  var previewFrame = previewBox ? previewBox.querySelector(".preview-frame") : null;
   var previewType = document.getElementById("preview-type");
   var previewTitle = document.getElementById("preview-title");
   var previewDesc = document.getElementById("preview-desc");
+
+  // 预览框高度按内容比例算：桌面截图是横的用 4:3，手机截图用 4:5
+  function sizePreviewFrame() {
+    if (!previewFrame) return;
+    var w = previewFrame.getBoundingClientRect().width;
+    if (!w) return;
+    var ratio = previewBox.getAttribute("data-kind") === "phone" ? 1.25 : 0.75;
+    previewFrame.style.height = Math.round(w * ratio) + "px";
+  }
 
   function setPreview(project) {
     previewSlides.forEach(function (slide) {
@@ -276,6 +287,11 @@
 
     var item = meta[project];
     if (!item) return;
+
+    // 桌面截图是横的、手机截图是竖的，预览框得跟着换比例，不然图只占一半高度
+    if (previewBox) previewBox.setAttribute("data-kind", project === "coindairy" ? "phone" : "desktop");
+    sizePreviewFrame();
+
     if (previewIndex) previewIndex.textContent = String(projects.indexOf(project) + 1).padStart(2, "0");
     if (previewType) previewType.textContent = item.type;
     if (previewTitle) previewTitle.textContent = item.title;
@@ -292,6 +308,18 @@
     });
     row.addEventListener("click", function () {
       openCase(project, row);
+    });
+  });
+
+  sizePreviewFrame();
+  // 字体加载完宽度会变，重新量一次；缩放窗口时不要有过渡动画
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizePreviewFrame);
+  window.addEventListener("resize", function () {
+    if (!previewFrame) return;
+    previewFrame.style.transition = "none";
+    sizePreviewFrame();
+    requestAnimationFrame(function () {
+      previewFrame.style.transition = "";
     });
   });
 

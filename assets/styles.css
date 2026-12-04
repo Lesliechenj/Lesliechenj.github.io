@@ -1215,11 +1215,19 @@ section {
 
 .preview-frame {
   position: relative;
-  aspect-ratio: 4 / 5;
+  /* 高度由 JS 按作品类型算（桌面 4:3 / 手机 4:5），这里的 aspect-ratio 只做兜底。
+     width 必须写死，否则 aspect-ratio 会拿 height 反推宽度，框会缩窄。 */
+  width: 100%;
+  aspect-ratio: 4 / 3;
   padding: 13px;
   border: 1px solid var(--line-strong);
   background: var(--card);
   box-shadow: var(--shadow-soft);
+  transition: height 0.45s var(--ease);
+}
+
+.work-preview[data-kind="phone"] .preview-frame {
+  aspect-ratio: 4 / 5;
 }
 
 .preview-frame::after {
@@ -1236,6 +1244,33 @@ section {
 
 .work-preview .device-phone {
   width: 46%;
+}
+
+/* 桌面作品：横截图按 cover 铺满窗口（横图塞进框里不能留白），
+   左上对齐，只裁掉右侧和底部一点点，底部再软一下收边。 */
+.work-preview[data-kind="desktop"] .device-main {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+}
+
+/* cover 之后截图本身就是满的，底部不需要渐隐，留着反而像一条白带 */
+.work-preview[data-kind="desktop"] .device-screen::after {
+  display: none;
+}
+
+/* 横框时页码挪到标题栏右侧，压在截图上会挡住内容 */
+.work-preview[data-kind="desktop"] .preview-counter {
+  top: 17px;
+  right: 23px;
+  bottom: auto;
+  left: auto;
+  padding: 0;
+  background: transparent;
+  font-size: 8.5px;
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
 }
 
 .preview-slide {
