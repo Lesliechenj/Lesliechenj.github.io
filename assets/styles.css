@@ -440,7 +440,9 @@ main {
 }
 
 section {
-  scroll-margin-top: 90px;
+  /* 锚点偏移统一交给 html 的 scroll-padding-top；
+     这里再留 90px 会叠成 186px，跳转后顶上剩一截上一屏 */
+  scroll-margin-top: 0;
 }
 
 .section-head {
